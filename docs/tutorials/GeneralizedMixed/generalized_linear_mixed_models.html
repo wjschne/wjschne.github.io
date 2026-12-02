@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -77,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-39abb488c744aa6aedbd5656a9a21900.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e724da110bdae597037ae8cfa31bc2e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,7 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -565,21 +568,21 @@ Dropout          16.41 0.00</code></pre>
 Formula: Dropout ~ 1 + (1 | school_id)
    Data: d
 
-     AIC      BIC   logLik deviance df.resid 
-    1827     1841     -912     1823     6131 
+      AIC       BIC    logLik -2*log(L)  df.resid 
+     1827      1841      -912      1823      6131 
 
 Scaled residuals: 
    Min     1Q Median     3Q    Max 
--1.375 -0.167 -0.070 -0.068  7.498 
+-1.375 -0.167 -0.070 -0.068  7.501 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- school_id (Intercept) 4.46     2.11    
+ school_id (Intercept) 4.48     2.12    
 Number of obs: 6133, groups:  school_id, 200
 
 Fixed effects:
             Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)   -4.670      0.272   -17.2   &lt;2e-16 ***
+(Intercept)   -4.677      0.278   -16.9   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -587,13 +590,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC      |     AICc |      BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE
-------------------------------------------------------------------------
-1827.186 | 1827.188 | 1840.629 |      0.576 |      0.000 | 0.576 | 0.185
+AIC    |   AICc |    BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+--------------------------------------------------------------------------
+1827.2 | 1827.2 | 1840.6 |      0.577 |          0 | 0.577 | 0.185 |     1
 
-AIC      | Sigma | Log_loss | Score_log | Score_spherical
----------------------------------------------------------
-1827.186 | 1.000 |    0.121 |   -14.611 |           0.010</code></pre>
+AIC    | Log_loss | Score_log | Score_spherical
+-----------------------------------------------
+1827.2 |    0.121 |   -14.610 |           0.010</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab_model</span>(m0)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -625,7 +628,7 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub> <sub>school_id</sub></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">4.46</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">4.48</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
@@ -640,7 +643,7 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.000 / 0.576</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.000 / 0.577</td>
 </tr>
 
 </tbody></table>
@@ -661,8 +664,8 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">(Intercept)</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-4.67</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-5.20&nbsp;–&nbsp;-4.14</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-4.68</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-5.22&nbsp;–&nbsp;-4.13</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "><strong>&lt;0.001</strong></td>
 </tr>
 <tr>
@@ -676,7 +679,7 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub> <sub>school_id</sub></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">4.46</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">4.48</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
@@ -691,13 +694,13 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.000 / 0.576</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.000 / 0.577</td>
 </tr>
 
 </tbody></table>
 </div>
 </div>
-<p>We can see from the ICC (or conditional R<sup>2</sup>) that 57.6% of the variance in dropout rate is explained by the grouping variable, <code>school_id</code>.</p>
+<p>We can see from the ICC (or conditional R<sup>2</sup>) that 57.7% of the variance in dropout rate is explained by the grouping variable, <code>school_id</code>.</p>
 </section>
 <section id="first-l1-predictor-absences" class="level1">
 <h1>First L1 predictor: Absences</h1>
@@ -711,9 +714,9 @@ AIC      | Sigma | Log_loss | Score_log | Score_spherical
 Models:
 m0: Dropout ~ 1 + (1 | school_id)
 m1: Dropout ~ (1 | school_id) + Absences
-   npar  AIC  BIC logLik deviance Chisq Df Pr(&gt;Chisq)    
-m0    2 1827 1841   -912     1823                        
-m1    3 1371 1391   -682     1365   459  1     &lt;2e-16 ***
+   npar  AIC  BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+m0    2 1827 1841   -912      1823                        
+m1    3 1371 1391   -682      1365   459  1     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -726,8 +729,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 Formula: Dropout ~ (1 | school_id) + Absences
    Data: d
 
-     AIC      BIC   logLik deviance df.resid 
-    1370     1391     -682     1364     6130 
+      AIC       BIC    logLik -2*log(L)  df.resid 
+     1370      1391      -682      1364      6130 
 
 Scaled residuals: 
    Min     1Q Median     3Q    Max 
@@ -740,7 +743,7 @@ Number of obs: 6133, groups:  school_id, 200
 
 Fixed effects:
             Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)  -9.0916     0.5889   -15.4   &lt;2e-16 ***
+(Intercept)  -9.0918     0.5891   -15.4   &lt;2e-16 ***
 Absences      0.8777     0.0537    16.4   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
@@ -754,13 +757,13 @@ Absences -0.687</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC      |     AICc |      BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE
-------------------------------------------------------------------------
-1370.510 | 1370.514 | 1390.674 |      0.788 |      0.171 | 0.745 | 0.152
+AIC    |   AICc |    BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+--------------------------------------------------------------------------
+1370.5 | 1370.5 | 1390.7 |      0.788 |      0.171 | 0.745 | 0.152 |     1
 
-AIC      | Sigma | Log_loss | Score_log | Score_spherical
----------------------------------------------------------
-1370.510 | 1.000 |    0.080 |      -Inf |           0.010</code></pre>
+AIC    | Log_loss | Score_log | Score_spherical
+-----------------------------------------------
+1370.5 |    0.080 |      -Inf |           0.010</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Automated report</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

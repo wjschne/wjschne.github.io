@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -77,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-39abb488c744aa6aedbd5656a9a21900.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e724da110bdae597037ae8cfa31bc2e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -799,28 +802,28 @@ reading_comprehension ~ 1 + Grade * working_memory + reading_decoding *
     (0 + reading_decoding | person_id))
    Data: d_level1
 
-REML criterion at convergence: 109220.4
+REML criterion at convergence: 109220
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.3829 -0.5871 -0.0044  0.5850  3.0921 
+   Min     1Q Median     3Q    Max 
+-3.383 -0.587 -0.004  0.585  3.092 
 
 Random effects:
  Groups      Name             Variance Std.Dev.
- person_id   (Intercept)      2460.172 49.600  
- person_id.1 Grade               2.241  1.497  
- person_id.2 reading_decoding    3.517  1.875  
- Residual                      222.953 14.932  
+ person_id   (Intercept)      2460.17  49.60   
+ person_id.1 Grade               2.24   1.50   
+ person_id.2 reading_decoding    3.52   1.88   
+ Residual                      222.95  14.93   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                                 Estimate Std. Error t value
-(Intercept)                      60.7239     1.4854  40.880
-Grade                            50.1376     0.3272 153.240
-working_memory                   10.7375     1.4716   7.296
-reading_decoding                  7.9683     0.1640  48.599
-Grade:working_memory              5.5824     0.3233  17.265
-working_memory:reading_decoding  -1.0912     0.1620  -6.734
+(Intercept)                       60.724      1.485   40.88
+Grade                             50.138      0.327  153.24
+working_memory                    10.738      1.472    7.30
+reading_decoding                   7.968      0.164   48.60
+Grade:working_memory               5.582      0.323   17.27
+working_memory:reading_decoding   -1.091      0.162   -6.73
 
 Correlation of Fixed Effects:
             (Intr) Grade  wrkng_ rdng_d Grd:w_
@@ -1100,7 +1103,7 @@ Figure&nbsp;8: The Effects of Reading Decoding on Reading Comprehension by Worki
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -1111,7 +1114,7 @@ Figure&nbsp;8: The Effects of Reading Decoding on Reading Comprehension by Worki
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.831 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.805 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -1200,7 +1203,7 @@ Table&nbsp;2: Model Results
 Formula: reading_comprehension ~ 1 + (1 | person_id)
    Data: d_level1
 
-REML criterion at convergence: 150425.3
+REML criterion at convergence: 150425
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
@@ -1208,13 +1211,13 @@ Scaled residuals:
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept)   630.6   25.11  
- Residual              15707.2  125.33  
+ person_id (Intercept)   631     25.1   
+ Residual              15707    125.3   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
             Estimate Std. Error t value
-(Intercept)  273.644      1.274   214.7</code></pre>
+(Intercept)   273.64       1.27     215</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_model</span>(fit_null)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -1270,9 +1273,9 @@ Fixed effects:
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |    RMSE |   Sigma
----------------------------------------------------------------------------------------
-1.504e+05 | 1.504e+05 | 1.505e+05 |      0.039 |      0.000 | 0.039 | 123.280 | 125.328</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |    RMSE |   Sigma
+---------------------------------------------------------------------------------
+1.5e+05 | 1.5e+05 | 1.5e+05 |      0.039 |          0 | 0.039 | 123.280 | 125.328</code></pre>
 </div>
 </div>
 <p>Here we see that the R2-conditional is 0.04, which is the proportion of variance explained by the entire model. Because the model has only the random intercept as a predictor, it represents the proportion of variance explained by the random intercept (i.e., between-persons variance).</p>
@@ -1287,22 +1290,22 @@ AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |    RMSE | 
 Formula: reading_comprehension ~ 1 + Grade + (1 | person_id)
    Data: d_level1
 
-REML criterion at convergence: 113425.6
+REML criterion at convergence: 113426
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.3829 -0.6085 -0.0069  0.6017  3.6388 
+   Min     1Q Median     3Q    Max 
+-4.383 -0.608 -0.007  0.602  3.639 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 3183.8   56.42   
- Residual               388.3   19.70   
+ person_id (Intercept) 3184     56.4    
+ Residual               388     19.7    
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
             Estimate Std. Error t value
-(Intercept) 108.2498     1.3014   83.18
-Grade        66.1577     0.1053  628.12
+(Intercept)  108.250      1.301    83.2
+Grade         66.158      0.105   628.1
 
 Correlation of Fixed Effects:
       (Intr)
@@ -1368,9 +1371,9 @@ Grade -0.202</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.134e+05 | 1.134e+05 | 1.135e+05 |      0.976 |      0.781 | 0.891 | 18.023 | 19.705</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.976 |      0.781 | 0.891 | 18.023 | 19.705</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1400,9 +1403,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_null: reading_comprehension ~ 1 + (1 | person_id)
 fit_time: reading_comprehension ~ 1 + Grade + (1 | person_id)
-         npar    AIC    BIC logLik deviance Chisq Df Pr(&gt;Chisq)    
-fit_null    3 150434 150456 -75214   150428                        
-fit_time    4 113433 113463 -56713   113425 37002  1  &lt; 2.2e-16 ***
+         npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_null    3 150434 150456 -75214    150428                        
+fit_time    4 113433 113463 -56713    113425 37002  1     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -1434,23 +1437,23 @@ fit_null |    0.00e+00 |     0.00e+00 |    0.00e+00 |             0.00%</code></
 Formula: reading_comprehension ~ 1 + poly(Grade, 2) + (1 | person_id)
    Data: d_level1
 
-REML criterion at convergence: 113407.3
+REML criterion at convergence: 113407
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.3812 -0.6088 -0.0071  0.6023  3.6401 
+   Min     1Q Median     3Q    Max 
+-4.381 -0.609 -0.007  0.602  3.640 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 3183.8   56.42   
- Residual               388.3   19.71   
+ person_id (Intercept) 3184     56.4    
+ Residual               388     19.7    
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
-                 Estimate Std. Error t value
-(Intercept)       273.644      1.274 214.714
-poly(Grade, 2)1 12376.970     19.706 628.087
-poly(Grade, 2)2    -2.301     19.706  -0.117
+                Estimate Std. Error t value
+(Intercept)       273.64       1.27  214.71
+poly(Grade, 2)1 12376.97      19.71  628.09
+poly(Grade, 2)2    -2.30      19.71   -0.12
 
 Correlation of Fixed Effects:
             (Intr) p(G,2)1
@@ -1523,9 +1526,9 @@ ply(Grd,2)2 0.000  0.000  </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.134e+05 | 1.134e+05 | 1.135e+05 |      0.976 |      0.781 | 0.891 | 18.023 | 19.706</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.976 |      0.781 | 0.891 | 18.023 | 19.706</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_time_quadratic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1555,9 +1558,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_time: reading_comprehension ~ 1 + Grade + (1 | person_id)
 fit_time_quadratic: reading_comprehension ~ 1 + poly(Grade, 2) + (1 | person_id)
-                   npar    AIC    BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_time              4 113433 113463 -56713   113425                     
-fit_time_quadratic    5 113435 113472 -56713   113425 0.0136  1      0.907</code></pre>
+                   npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_time              4 113433 113463 -56713    113425                    
+fit_time_quadratic    5 113435 113472 -56713    113425  0.01  1       0.91</code></pre>
 </div>
 </div>
 <p>No effect! We could add a third-order polynomial (i.e., the effect of Grade to the third power), but we did not hypothesize such an effect. Let’s stick with the linear effect of time.</p>
@@ -1592,23 +1595,23 @@ Figure&nbsp;9: Linear Effects of Time on Reading Comprehension
 Formula: reading_comprehension ~ 1 + Grade + reading_decoding + (1 | person_id)
    Data: d_level1
 
-REML criterion at convergence: 111582.5
+REML criterion at convergence: 111583
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.3167 -0.6144 -0.0032  0.6033  3.5148 
+   Min     1Q Median     3Q    Max 
+-4.317 -0.614 -0.003  0.603  3.515 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 3044     55.18   
- Residual               326     18.05   
+ person_id (Intercept) 3044     55.2    
+ Residual               326     18.1    
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                  Estimate Std. Error t value
-(Intercept)       59.7447     1.6669   35.84
-Grade             50.0036     0.3731  134.03
-reading_decoding   8.0665     0.1800   44.83
+(Intercept)        59.745      1.667    35.8
+Grade              50.004      0.373   134.0
+reading_decoding    8.066      0.180    44.8
 
 Correlation of Fixed Effects:
             (Intr) Grade 
@@ -1681,9 +1684,9 @@ redng_dcdng -0.649 -0.966</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.116e+05 | 1.116e+05 | 1.116e+05 |      0.980 |      0.792 | 0.903 | 16.509 | 18.054</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.980 |      0.792 | 0.903 | 16.509 | 18.054</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_decoding)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1714,9 +1717,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_time: reading_comprehension ~ 1 + Grade + (1 | person_id)
 fit_decoding: reading_comprehension ~ 1 + Grade + reading_decoding + (1 | person_id)
-             npar    AIC    BIC logLik deviance  Chisq Df Pr(&gt;Chisq)    
-fit_time        4 113433 113463 -56713   113425                         
-fit_decoding    5 111590 111627 -55790   111580 1844.9  1  &lt; 2.2e-16 ***
+             npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_time        4 113433 113463 -56713    113425                        
+fit_decoding    5 111590 111627 -55790    111580  1845  1     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -1785,24 +1788,24 @@ computed using a Wald t-distribution approximation.</code></pre>
 Formula: reading_comprehension ~ 1 + Grade * reading_decoding + (1 | person_id)
    Data: d_level1
 
-REML criterion at convergence: 111552.6
+REML criterion at convergence: 111553
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.3295 -0.6159  0.0036  0.6114  3.4131 
+   Min     1Q Median     3Q    Max 
+-4.329 -0.616  0.004  0.611  3.413 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 3044.3   55.18   
- Residual               324.9   18.02   
+ person_id (Intercept) 3044     55.2    
+ Residual               325     18.0    
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                        Estimate Std. Error t value
-(Intercept)            63.70831    1.79477  35.497
-Grade                  47.97522    0.50605  94.803
-reading_decoding        7.61071    0.19540  38.950
-Grade:reading_decoding  0.18358    0.03099   5.924
+(Intercept)              63.708      1.795   35.50
+Grade                    47.975      0.506   94.80
+reading_decoding          7.611      0.195   38.95
+Grade:reading_decoding    0.184      0.031    5.92
 
 Correlation of Fixed Effects:
             (Intr) Grade  rdng_d
@@ -1882,9 +1885,9 @@ Grd:rdng_dc  0.372 -0.677 -0.393</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.116e+05 | 1.116e+05 | 1.116e+05 |      0.980 |      0.792 | 0.904 | 16.480 | 18.024</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.980 |      0.792 | 0.904 | 16.480 | 18.024</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_decoding_x_Grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1918,9 +1921,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_decoding: reading_comprehension ~ 1 + Grade + reading_decoding + (1 | person_id)
 fit_decoding_x_Grade: reading_comprehension ~ 1 + Grade * reading_decoding + (1 | person_id)
-                     npar    AIC    BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_decoding            5 111590 111627 -55790   111580                     
-fit_decoding_x_Grade    6 111557 111602 -55773   111545 35.044  1  3.224e-09
+                     npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_decoding            5 111590 111627 -55790    111580                    
+fit_decoding_x_Grade    6 111557 111602 -55773    111545    35  1    3.2e-09
                         
 fit_decoding            
 fit_decoding_x_Grade ***
@@ -1972,22 +1975,22 @@ reading_comprehension ~ 1 + Grade * reading_decoding + working_memory +
 REML criterion at convergence: 111443
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.3005 -0.6165  0.0010  0.6123  3.4503 
+   Min     1Q Median     3Q    Max 
+-4.301 -0.617  0.001  0.612  3.450 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 2884.8   53.71   
- Residual               324.8   18.02   
+ person_id (Intercept) 2885     53.7    
+ Residual               325     18.0    
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                        Estimate Std. Error t value
-(Intercept)            64.19123    1.77295  36.206
-Grade                  48.24408    0.50670  95.212
-reading_decoding        7.47852    0.19581  38.193
-working_memory         12.67919    1.20755  10.500
-Grade:reading_decoding  0.18332    0.03099   5.916
+(Intercept)              64.191      1.773   36.21
+Grade                    48.244      0.507   95.21
+reading_decoding          7.479      0.196   38.19
+working_memory           12.679      1.208   10.50
+Grade:reading_decoding    0.183      0.031    5.92
 
 Correlation of Fixed Effects:
             (Intr) Grade  rdng_d wrkng_
@@ -2074,9 +2077,9 @@ Grd:rdng_dc  0.377 -0.676 -0.392 -0.001</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.115e+05 | 1.115e+05 | 1.115e+05 |      0.980 |      0.803 | 0.899 | 16.481 | 18.023</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.980 |      0.803 | 0.899 | 16.481 | 18.023</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_working)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2114,9 +2117,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_decoding_x_Grade: reading_comprehension ~ 1 + Grade * reading_decoding + (1 | person_id)
 fit_working: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + (1 | person_id)
-                     npar    AIC    BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_decoding_x_Grade    6 111557 111602 -55773   111545                     
-fit_working             7 111452 111504 -55719   111438 107.46  1  &lt; 2.2e-16
+                     npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_decoding_x_Grade    6 111557 111602 -55773    111545                    
+fit_working             7 111452 111504 -55719    111438   107  1     &lt;2e-16
                         
 fit_decoding_x_Grade    
 fit_working          ***
@@ -2162,26 +2165,26 @@ reading_comprehension ~ 1 + Grade * reading_decoding + working_memory +
     ((1 | person_id) + (0 + Grade | person_id))
    Data: d_level1
 
-REML criterion at convergence: 110049.8
+REML criterion at convergence: 110050
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.2898 -0.5710 -0.0043  0.5689  3.2100 
+   Min     1Q Median     3Q    Max 
+-3.290 -0.571 -0.004  0.569  3.210 
 
 Random effects:
  Groups      Name        Variance Std.Dev.
- person_id   (Intercept) 2647.26  51.452  
- person_id.1 Grade         28.63   5.351  
- Residual                 226.98  15.066  
+ person_id   (Intercept) 2647.3   51.45   
+ person_id.1 Grade         28.6    5.35   
+ Residual                 227.0   15.07   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                        Estimate Std. Error t value
-(Intercept)            61.32490    1.62690  37.694
-Grade                  49.44598    0.46061 107.350
-reading_decoding        7.84505    0.17440  44.983
-working_memory          6.84561    1.16575   5.872
-Grade:reading_decoding  0.06248    0.02639   2.368
+(Intercept)             61.3249     1.6269   37.69
+Grade                   49.4460     0.4606  107.35
+reading_decoding         7.8450     0.1744   44.98
+working_memory           6.8456     1.1657    5.87
+Grade:reading_decoding   0.0625     0.0264    2.37
 
 Correlation of Fixed Effects:
             (Intr) Grade  rdng_d wrkng_
@@ -2260,7 +2263,7 @@ Grd:rdng_dc  0.346 -0.637 -0.370  0.018</code></pre>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -2271,7 +2274,7 @@ Grd:rdng_dc  0.346 -0.637 -0.370  0.018</code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.818 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.805 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -2280,9 +2283,9 @@ Grd:rdng_dc  0.346 -0.637 -0.370  0.018</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.101e+05 | 1.101e+05 | 1.101e+05 |      0.986 |      0.818 | 0.921 | 12.811 | 15.066</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.986 |      0.805 | 0.928 | 12.811 | 15.066</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_grade_random_uncorrelated)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2292,7 +2295,7 @@ working_memory (formula: reading_comprehension ~ 1 + Grade * reading_decoding +
 working_memory). The model included person_id as random effects (formula:
 list(~1 | person_id, ~0 + Grade | person_id)). The model's total explanatory
 power is substantial (conditional R2 = 0.99) and the part related to the fixed
-effects alone (marginal R2) is of 0.82. The model's intercept, corresponding to
+effects alone (marginal R2) is of 0.81. The model's intercept, corresponding to
 Grade = 0, reading_decoding = 0 and working_memory = 0, is at 61.32 (95% CI
 [58.14, 64.51], t(11992) = 37.69, p &lt; .001). Within this model:
 
@@ -2320,12 +2323,12 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_working: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + (1 | person_id)
 fit_grade_random_uncorrelated: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + ((1 | person_id) + (0 + Grade | person_id))
-                              npar    AIC    BIC logLik deviance  Chisq Df
-fit_working                      7 111457 111509 -55721   111443          
-fit_grade_random_uncorrelated    8 110066 110125 -55025   110050 1393.2  1
+                              npar    AIC    BIC logLik -2*log(L) Chisq Df
+fit_working                      7 111457 111509 -55721    111443         
+fit_grade_random_uncorrelated    8 110066 110125 -55025    110050  1393  1
                               Pr(&gt;Chisq)    
 fit_working                                 
-fit_grade_random_uncorrelated  &lt; 2.2e-16 ***
+fit_grade_random_uncorrelated     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -2335,7 +2338,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 
 Name                          |   Model | R2 (cond.) | R2 (marg.) |   ICC
 -------------------------------------------------------------------------
-fit_grade_random_uncorrelated | lmerMod |      0.986 |      0.818 | 0.921
+fit_grade_random_uncorrelated | lmerMod |      0.986 |      0.805 | 0.928
 fit_working                   | lmerMod |      0.980 |      0.803 | 0.899
 
 Name                          |   RMSE |  Sigma | AIC weights | AICc weights
@@ -2372,27 +2375,27 @@ reading_comprehension ~ 1 + Grade * reading_decoding + working_memory +
    Data: d_level1
 Control: lmerControl(optimizer = "Nelder_Mead")
 
-REML criterion at convergence: 110004.8
+REML criterion at convergence: 110005
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.2379 -0.5687 -0.0066  0.5675  3.1103 
+   Min     1Q Median     3Q    Max 
+-3.238 -0.569 -0.007  0.568  3.110 
 
 Random effects:
  Groups      Name             Variance Std.Dev.
- person_id   (Intercept)      2495.324 49.953  
- person_id.1 Grade              17.901  4.231  
- person_id.2 reading_decoding    2.558  1.599  
- Residual                      225.299 15.010  
+ person_id   (Intercept)      2495.32  49.95   
+ person_id.1 Grade              17.90   4.23   
+ person_id.2 reading_decoding    2.56   1.60   
+ Residual                      225.30  15.01   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                        Estimate Std. Error t value
-(Intercept)            61.16775    1.60592  38.089
-Grade                  49.37052    0.45458 108.607
-reading_decoding        7.85081    0.17819  44.059
-working_memory          4.80887    1.15773   4.154
-Grade:reading_decoding  0.06668    0.02645   2.521
+(Intercept)             61.1678     1.6059   38.09
+Grade                   49.3705     0.4546  108.61
+reading_decoding         7.8508     0.1782   44.06
+working_memory           4.8089     1.1577    4.15
+Grade:reading_decoding   0.0667     0.0265    2.52
 
 Correlation of Fixed Effects:
             (Intr) Grade  rdng_d wrkng_
@@ -2475,7 +2478,7 @@ Grd:rdng_dc  0.352 -0.647 -0.363  0.025</code></pre>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -2486,7 +2489,7 @@ Grd:rdng_dc  0.352 -0.647 -0.363  0.025</code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.826 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.800 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -2495,9 +2498,9 @@ Grd:rdng_dc  0.352 -0.647 -0.363  0.025</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.100e+05 | 1.100e+05 | 1.101e+05 |      0.986 |      0.826 | 0.917 | 12.747 | 15.010</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.986 |      0.800 | 0.930 | 12.747 | 15.010</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_decoding_random_uncorrelated)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2508,7 +2511,7 @@ working_memory). The model included person_id as random effects (formula:
 list(~1 | person_id, ~0 + Grade | person_id, ~0 + reading_decoding |
 person_id)). The model's total explanatory power is substantial (conditional R2
 = 0.99) and the part related to the fixed effects alone (marginal R2) is of
-0.83. The model's intercept, corresponding to Grade = 0, reading_decoding = 0
+0.80. The model's intercept, corresponding to Grade = 0, reading_decoding = 0
 and working_memory = 0, is at 61.17 (95% CI [58.02, 64.32], t(11991) = 38.09, p
 &lt; .001). Within this model:
 
@@ -2536,12 +2539,12 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_grade_random_uncorrelated: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + ((1 | person_id) + (0 + Grade | person_id))
 fit_decoding_random_uncorrelated: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
-                                 npar    AIC    BIC logLik deviance  Chisq Df
-fit_grade_random_uncorrelated       8 110066 110125 -55025   110050          
-fit_decoding_random_uncorrelated    9 110023 110089 -55002   110005 44.976  1
+                                 npar    AIC    BIC logLik -2*log(L) Chisq Df
+fit_grade_random_uncorrelated       8 110066 110125 -55025    110050         
+fit_decoding_random_uncorrelated    9 110023 110089 -55002    110005    45  1
                                  Pr(&gt;Chisq)    
 fit_grade_random_uncorrelated                  
-fit_decoding_random_uncorrelated  1.995e-11 ***
+fit_decoding_random_uncorrelated      2e-11 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -2551,8 +2554,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 
 Name                             |   Model | R2 (cond.) | R2 (marg.) |   ICC
 ----------------------------------------------------------------------------
-fit_decoding_random_uncorrelated | lmerMod |      0.986 |      0.826 | 0.917
-fit_grade_random_uncorrelated    | lmerMod |      0.986 |      0.818 | 0.921
+fit_decoding_random_uncorrelated | lmerMod |      0.986 |      0.800 | 0.930
+fit_grade_random_uncorrelated    | lmerMod |      0.986 |      0.805 | 0.928
 
 Name                             |   RMSE |  Sigma | AIC weights | AICc weights
 -------------------------------------------------------------------------------
@@ -2561,8 +2564,8 @@ fit_grade_random_uncorrelated    | 12.811 | 15.066 |    4.66e-10 |     4.67e-10
 
 Name                             | BIC weights | Performance-Score
 ------------------------------------------------------------------
-fit_decoding_random_uncorrelated |       1.000 |            75.00%
-fit_grade_random_uncorrelated    |    1.88e-08 |            25.00%</code></pre>
+fit_decoding_random_uncorrelated |       1.000 |            87.50%
+fit_grade_random_uncorrelated    |    1.88e-08 |            12.50%</code></pre>
 </div>
 </div>
 </section>
@@ -2581,27 +2584,27 @@ reading_comprehension ~ 1 + Grade * reading_decoding + working_memory +
     scale, center = T, scale = F)
 Control: lmerControl(optimizer = "Nelder_Mead")
 
-REML criterion at convergence: 109996.6
+REML criterion at convergence: 109997
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.2902 -0.5690 -0.0060  0.5652  3.1303 
+   Min     1Q Median     3Q    Max 
+-3.290 -0.569 -0.006  0.565  3.130 
 
 Random effects:
- Groups    Name             Variance Std.Dev. Corr       
- person_id (Intercept)      2979.649 54.586              
-           Grade              32.179  5.673   -0.13      
-           reading_decoding    4.533  2.129    0.43 -0.47
- Residual                    223.467 14.949              
+ Groups    Name             Variance Std.Dev. Corr        
+ person_id (Intercept)      2979.65  54.59                
+           Grade              32.18   5.67    -0.13       
+           reading_decoding    4.53   2.13     0.43 -0.47 
+ Residual                    223.47  14.95                
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
-                        Estimate Std. Error t value
-(Intercept)            147.91594    1.49422   98.99
-Grade                   50.09898    0.35818  139.87
-reading_decoding         7.85703    0.18135   43.33
-working_memory           4.07157    1.15659    3.52
-Grade:reading_decoding   0.06527    0.02642    2.47
+                       Estimate Std. Error t value
+(Intercept)            147.9159     1.4942   98.99
+Grade                   50.0990     0.3582  139.87
+reading_decoding         7.8570     0.1814   43.32
+working_memory           4.0716     1.1566    3.52
+Grade:reading_decoding   0.0653     0.0264    2.47
 
 Correlation of Fixed Effects:
             (Intr) Grade  rdng_d wrkng_
@@ -2628,28 +2631,28 @@ Formula: reading_comprehension ~ 1 + working_memory * Grade + Grade *
     (0 + reading_decoding | person_id))
    Data: d_level1
 
-REML criterion at convergence: 109269.1
+REML criterion at convergence: 109269
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.4081 -0.5853 -0.0036  0.5802  3.0518 
+   Min     1Q Median     3Q    Max 
+-3.408 -0.585 -0.004  0.580  3.052 
 
 Random effects:
  Groups      Name             Variance Std.Dev.
- person_id   (Intercept)      2459.903 49.597  
- person_id.1 Grade               1.746  1.321  
- person_id.2 reading_decoding    3.629  1.905  
- Residual                      224.121 14.971  
+ person_id   (Intercept)      2459.90  49.60   
+ person_id.1 Grade               1.75   1.32   
+ person_id.2 reading_decoding    3.63   1.90   
+ Residual                      224.12  14.97   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
-                        Estimate Std. Error t value
-(Intercept)            60.470968   1.589967  38.033
-working_memory          4.623729   1.157350   3.995
-Grade                  50.095459   0.440333 113.767
-reading_decoding        7.932988   0.176734  44.887
-working_memory:Grade    3.554948   0.118362  30.035
-Grade:reading_decoding  0.006277   0.026503   0.237
+                       Estimate Std. Error t value
+(Intercept)            60.47097    1.58997   38.03
+working_memory          4.62373    1.15735    4.00
+Grade                  50.09546    0.44033  113.77
+reading_decoding        7.93299    0.17673   44.89
+working_memory:Grade    3.55495    0.11836   30.03
+Grade:reading_decoding  0.00628    0.02650    0.24
 
 Correlation of Fixed Effects:
             (Intr) wrkng_ Grade  rdng_d wrk_:G
@@ -2657,9 +2660,7 @@ workng_mmry  0.034
 Grade        0.171  0.030                     
 redng_dcdng -0.672 -0.069 -0.400              
 wrkng_mmr:G -0.024  0.028  0.078  0.030       
-Grd:rdng_dc  0.356  0.026 -0.669 -0.367 -0.112
-optimizer (nloptwrap) convergence code: 0 (OK)
-Model failed to converge with max|grad| = 0.00396576 (tol = 0.002, component 1)</code></pre>
+Grd:rdng_dc  0.356  0.026 -0.669 -0.367 -0.112</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_model</span>(fit_wm_x_grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -2741,7 +2742,7 @@ Model failed to converge with max|grad| = 0.00396576 (tol = 0.002, component 1)<
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -2752,7 +2753,7 @@ Model failed to converge with max|grad| = 0.00396576 (tol = 0.002, component 1)<
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.831 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.805 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -2761,9 +2762,9 @@ Model failed to converge with max|grad| = 0.00396576 (tol = 0.002, component 1)<
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.093e+05 | 1.093e+05 | 1.094e+05 |      0.986 |      0.831 | 0.916 | 12.932 | 14.971</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.986 |      0.805 | 0.930 | 12.932 | 14.971</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_wm_x_grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2774,7 +2775,7 @@ Grade * reading_decoding). The model included person_id as random effects
 (formula: list(~1 | person_id, ~0 + Grade | person_id, ~0 + reading_decoding |
 person_id)). The model's total explanatory power is substantial (conditional R2
 = 0.99) and the part related to the fixed effects alone (marginal R2) is of
-0.83. The model's intercept, corresponding to working_memory = 0, Grade = 0 and
+0.81. The model's intercept, corresponding to working_memory = 0, Grade = 0 and
 reading_decoding = 0, is at 60.47 (95% CI [57.35, 63.59], t(11990) = 38.03, p &lt;
 .001). Within this model:
 
@@ -2805,12 +2806,12 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_grade_random_uncorrelated: reading_comprehension ~ 1 + Grade * reading_decoding + working_memory + ((1 | person_id) + (0 + Grade | person_id))
 fit_wm_x_grade: reading_comprehension ~ 1 + working_memory * Grade + Grade * reading_decoding + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
-                              npar    AIC    BIC logLik deviance Chisq Df
-fit_grade_random_uncorrelated    8 110066 110125 -55025   110050         
-fit_wm_x_grade                  10 109289 109363 -54635   109269 780.7  2
+                              npar    AIC    BIC logLik -2*log(L) Chisq Df
+fit_grade_random_uncorrelated    8 110066 110125 -55025    110050         
+fit_wm_x_grade                  10 109289 109363 -54635    109269   781  2
                               Pr(&gt;Chisq)    
 fit_grade_random_uncorrelated               
-fit_wm_x_grade                 &lt; 2.2e-16 ***
+fit_wm_x_grade                    &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -2820,8 +2821,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 
 Name                          |   Model | R2 (cond.) | R2 (marg.) |   ICC
 -------------------------------------------------------------------------
-fit_wm_x_grade                | lmerMod |      0.986 |      0.831 | 0.916
-fit_grade_random_uncorrelated | lmerMod |      0.986 |      0.818 | 0.921
+fit_wm_x_grade                | lmerMod |      0.986 |      0.805 | 0.930
+fit_grade_random_uncorrelated | lmerMod |      0.986 |      0.805 | 0.928
 
 Name                          |   RMSE |  Sigma | AIC weights | AICc weights
 ----------------------------------------------------------------------------
@@ -2830,8 +2831,8 @@ fit_grade_random_uncorrelated | 12.811 | 15.066 |   5.33e-170 |    5.35e-170
 
 Name                          | BIC weights | Performance-Score
 ---------------------------------------------------------------
-fit_wm_x_grade                |        1.00 |            75.00%
-fit_grade_random_uncorrelated |   8.66e-167 |            25.00%</code></pre>
+fit_wm_x_grade                |        1.00 |            87.50%
+fit_grade_random_uncorrelated |   8.66e-167 |            12.50%</code></pre>
 </div>
 </div>
 </section>
@@ -2849,29 +2850,29 @@ Formula: reading_comprehension ~ 1 + working_memory * reading_decoding +
     person_id))
    Data: d_level1
 
-REML criterion at convergence: 109225.8
+REML criterion at convergence: 109226
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.3824 -0.5867 -0.0049  0.5853  3.0929 
+   Min     1Q Median     3Q    Max 
+-3.382 -0.587 -0.005  0.585  3.093 
 
 Random effects:
  Groups      Name             Variance Std.Dev.
- person_id   (Intercept)      2460.171 49.600  
- person_id.1 Grade               2.239  1.496  
- person_id.2 reading_decoding    3.517  1.875  
- Residual                      222.981 14.933  
+ person_id   (Intercept)      2460.17  49.60   
+ person_id.1 Grade               2.24   1.50   
+ person_id.2 reading_decoding    3.52   1.88   
+ Residual                      222.98  14.93   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
-                                 Estimate Std. Error t value
-(Intercept)                     60.789650   1.588845  38.260
-working_memory                  10.738982   1.471720   7.297
-reading_decoding                 7.960728   0.176274  45.161
-Grade                           50.103391   0.439645 113.963
-working_memory:reading_decoding -1.090817   0.162071  -6.730
-working_memory:Grade             5.580178   0.323878  17.229
-reading_decoding:Grade           0.003082   0.026438   0.117
+                                Estimate Std. Error t value
+(Intercept)                     60.78965    1.58884   38.26
+working_memory                  10.73898    1.47172    7.30
+reading_decoding                 7.96073    0.17627   45.16
+Grade                           50.10339    0.43964  113.96
+working_memory:reading_decoding -1.09082    0.16207   -6.73
+working_memory:Grade             5.58018    0.32388   17.23
+reading_decoding:Grade           0.00308    0.02644    0.12
 
 Correlation of Fixed Effects:
             (Intr) wrkng_ rdng_d Grade  wrk_:_ wrk_:G
@@ -2968,7 +2969,7 @@ rdng_dcdn:G  0.355  0.009 -0.367 -0.668  0.018 -0.058</code></pre>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -2979,7 +2980,7 @@ rdng_dcdn:G  0.355  0.009 -0.367 -0.668  0.018 -0.058</code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.831 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.805 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -2988,9 +2989,9 @@ rdng_dcdn:G  0.355  0.009 -0.367 -0.668  0.018 -0.058</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.092e+05 | 1.092e+05 | 1.093e+05 |      0.986 |      0.831 | 0.917 | 12.892 | 14.933</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.986 |      0.805 | 0.930 | 12.892 | 14.933</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_wm_x_decoding)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3001,7 +3002,7 @@ working_memory * Grade + reading_decoding * Grade). The model included
 person_id as random effects (formula: list(~1 | person_id, ~0 + Grade |
 person_id, ~0 + reading_decoding | person_id)). The model's total explanatory
 power is substantial (conditional R2 = 0.99) and the part related to the fixed
-effects alone (marginal R2) is of 0.83. The model's intercept, corresponding to
+effects alone (marginal R2) is of 0.81. The model's intercept, corresponding to
 working_memory = 0, reading_decoding = 0 and Grade = 0, is at 60.79 (95% CI
 [57.68, 63.90], t(11989) = 38.26, p &lt; .001). Within this model:
 
@@ -3035,9 +3036,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_wm_x_grade: reading_comprehension ~ 1 + working_memory * Grade + Grade * reading_decoding + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
 fit_wm_x_decoding: reading_comprehension ~ 1 + working_memory * reading_decoding + working_memory * Grade + reading_decoding * Grade + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
-                  npar    AIC    BIC logLik deviance  Chisq Df Pr(&gt;Chisq)    
-fit_wm_x_grade      10 109289 109363 -54635   109269                         
-fit_wm_x_decoding   11 109248 109329 -54613   109226 43.292  1  4.714e-11 ***
+                  npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_wm_x_grade      10 109289 109363 -54635    109269                        
+fit_wm_x_decoding   11 109248 109329 -54613    109226  43.3  1    4.7e-11 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -3047,13 +3048,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 
 Name              |   Model | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
 -------------------------------------------------------------------------------
-fit_wm_x_decoding | lmerMod |      0.986 |      0.831 | 0.917 | 12.892 | 14.933
-fit_wm_x_grade    | lmerMod |      0.986 |      0.831 | 0.916 | 12.932 | 14.971
+fit_wm_x_decoding | lmerMod |      0.986 |      0.805 | 0.930 | 12.892 | 14.933
+fit_wm_x_grade    | lmerMod |      0.986 |      0.805 | 0.930 | 12.932 | 14.971
 
 Name              | AIC weights | AICc weights | BIC weights | Performance-Score
 --------------------------------------------------------------------------------
-fit_wm_x_decoding |       1.000 |        1.000 |       1.000 |            87.50%
-fit_wm_x_grade    |    4.36e-10 |     4.37e-10 |    1.76e-08 |            12.50%</code></pre>
+fit_wm_x_decoding |       1.000 |        1.000 |       1.000 |           100.00%
+fit_wm_x_grade    |    4.36e-10 |     4.37e-10 |    1.76e-08 |             0.00%</code></pre>
 </div>
 </div>
 </section>
@@ -3070,28 +3071,28 @@ Formula: reading_comprehension ~ 1 + working_memory * reading_decoding +
     person_id) + (0 + reading_decoding | person_id))
    Data: d_level1
 
-REML criterion at convergence: 109220.4
+REML criterion at convergence: 109220
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.3828 -0.5871 -0.0044  0.5850  3.0921 
+   Min     1Q Median     3Q    Max 
+-3.383 -0.587 -0.004  0.585  3.092 
 
 Random effects:
  Groups      Name             Variance Std.Dev.
- person_id   (Intercept)      2460.165 49.600  
- person_id.1 Grade               2.241  1.497  
- person_id.2 reading_decoding    3.517  1.875  
- Residual                      222.953 14.932  
+ person_id   (Intercept)      2460.16  49.60   
+ person_id.1 Grade               2.24   1.50   
+ person_id.2 reading_decoding    3.52   1.88   
+ Residual                      222.95  14.93   
 Number of obs: 12000, groups:  person_id, 2000
 
 Fixed effects:
                                 Estimate Std. Error t value
-(Intercept)                      60.7239     1.4854  40.880
-working_memory                   10.7375     1.4716   7.296
-reading_decoding                  7.9683     0.1640  48.599
-Grade                            50.1376     0.3272 153.240
-working_memory:reading_decoding  -1.0912     0.1620  -6.734
-working_memory:Grade              5.5824     0.3233  17.265
+(Intercept)                       60.724      1.485   40.88
+working_memory                    10.738      1.472    7.30
+reading_decoding                   7.968      0.164   48.60
+Grade                             50.138      0.327  153.24
+working_memory:reading_decoding   -1.091      0.162   -6.73
+working_memory:Grade               5.582      0.323   17.27
 
 Correlation of Fixed Effects:
             (Intr) wrkng_ rdng_d Grade  wrk_:_
@@ -3181,7 +3182,7 @@ wrkng_mmr:G  0.042  0.584  0.012 -0.010 -0.931</code></pre>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.92</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.93</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>person_id</sub></td>
@@ -3192,7 +3193,7 @@ wrkng_mmr:G  0.042  0.584  0.012 -0.010 -0.931</code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.831 / 0.986</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.805 / 0.986</td>
 </tr>
 
 </tbody></table>
@@ -3201,9 +3202,9 @@ wrkng_mmr:G  0.042  0.584  0.012 -0.010 -0.931</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
--------------------------------------------------------------------------------------
-1.092e+05 | 1.092e+05 | 1.093e+05 |      0.986 |      0.831 | 0.917 | 12.892 | 14.932</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
+-------------------------------------------------------------------------------
+1.1e+05 | 1.1e+05 | 1.1e+05 |      0.986 |      0.805 | 0.930 | 12.892 | 14.932</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_final)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3214,7 +3215,7 @@ working_memory * Grade). The model included person_id as random effects
 (formula: list(~1 | person_id, ~0 + Grade | person_id, ~0 + reading_decoding |
 person_id)). The model's total explanatory power is substantial (conditional R2
 = 0.99) and the part related to the fixed effects alone (marginal R2) is of
-0.83. The model's intercept, corresponding to working_memory = 0,
+0.81. The model's intercept, corresponding to working_memory = 0,
 reading_decoding = 0 and Grade = 0, is at 60.72 (95% CI [57.81, 63.64],
 t(11990) = 40.88, p &lt; .001). Within this model:
 
@@ -3245,9 +3246,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_final: reading_comprehension ~ 1 + working_memory * reading_decoding + working_memory * Grade + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
 fit_wm_x_decoding: reading_comprehension ~ 1 + working_memory * reading_decoding + working_memory * Grade + reading_decoding * Grade + ((1 | person_id) + (0 + Grade | person_id) + (0 + reading_decoding | person_id))
-                  npar    AIC    BIC logLik deviance Chisq Df Pr(&gt;Chisq)
-fit_final           10 109240 109314 -54610   109220                    
-fit_wm_x_decoding   11 109248 109329 -54613   109226     0  1          1</code></pre>
+                  npar    AIC    BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_final           10 109240 109314 -54610    109220                    
+fit_wm_x_decoding   11 109248 109329 -54613    109226     0  1          1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">compare_performance</span>(fit_wm_x_decoding, fit_final, <span class="at">rank =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3255,8 +3256,8 @@ fit_wm_x_decoding   11 109248 109329 -54613   109226     0  1          1</code><
 
 Name              |   Model | R2 (cond.) | R2 (marg.) |   ICC |   RMSE |  Sigma
 -------------------------------------------------------------------------------
-fit_final         | lmerMod |      0.986 |      0.831 | 0.917 | 12.892 | 14.932
-fit_wm_x_decoding | lmerMod |      0.986 |      0.831 | 0.917 | 12.892 | 14.933
+fit_final         | lmerMod |      0.986 |      0.805 | 0.930 | 12.892 | 14.932
+fit_wm_x_decoding | lmerMod |      0.986 |      0.805 | 0.930 | 12.892 | 14.933
 
 Name              | AIC weights | AICc weights | BIC weights | Performance-Score
 --------------------------------------------------------------------------------
@@ -3524,9 +3525,9 @@ Table&nbsp;3: Null Model Results
 Models:
 fit_0: Anxiety ~ 1 + (1 | person_id)
 fit_week: Anxiety ~ 1 + Week + (1 | person_id)
-         npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)    
-fit_0       3 79664 79686 -39829    79658                         
-fit_week    4 77765 77794 -38878    77757 1901.6  1  &lt; 2.2e-16 ***
+         npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_0       3 79664 79686 -39829     79658                        
+fit_week    4 77765 77794 -38878     77757  1902  1     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -3695,23 +3696,23 @@ Table&nbsp;4: The Linear Effect of Week
 Formula: Anxiety ~ 1 + poly(Week, 2) + (1 | person_id)
    Data: d
 
-REML criterion at convergence: 77745.6
+REML criterion at convergence: 77746
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--6.9612 -0.4497  0.1040  0.6023  2.8793 
+   Min     1Q Median     3Q    Max 
+-6.961 -0.450  0.104  0.602  2.879 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 31.42    5.605   
- Residual              57.64    7.592   
+ person_id (Intercept) 31.4     5.60    
+ Residual              57.6     7.59    
 Number of obs: 11000, groups:  person_id, 1000
 
 Fixed effects:
-                Estimate Std. Error t value
-(Intercept)      65.0000     0.1915 339.502
-poly(Week, 2)1 -347.4464     7.5924 -45.763
-poly(Week, 2)2   -6.9694     7.5924  -0.918
+               Estimate Std. Error t value
+(Intercept)      65.000      0.191  339.50
+poly(Week, 2)1 -347.446      7.592  -45.76
+poly(Week, 2)2   -6.969      7.592   -0.92
 
 Correlation of Fixed Effects:
             (Intr) p(W,2)1
@@ -3724,9 +3725,9 @@ poly(Wk,2)2 0.000  0.000  </code></pre>
 Models:
 fit_week: Anxiety ~ 1 + Week + (1 | person_id)
 fit_week_2: Anxiety ~ 1 + poly(Week, 2) + (1 | person_id)
-           npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_week      4 77765 77794 -38878    77757                     
-fit_week_2    5 77766 77802 -38878    77756 0.8428  1     0.3586</code></pre>
+           npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_week      4 77765 77794 -38878     77757                    
+fit_week_2    5 77766 77802 -38878     77756  0.84  1       0.36</code></pre>
 </div>
 </div>
 <p>Here we see that the quadratic effect of <code>Week</code> is not significant, so we need not continue adding polynomial degrees. If we did, it would look like this:</p>
@@ -3738,24 +3739,24 @@ fit_week_2    5 77766 77802 -38878    77756 0.8428  1     0.3586</code></pre>
 Formula: Anxiety ~ 1 + poly(Week, 3) + (1 | person_id)
    Data: d
 
-REML criterion at convergence: 77737.9
+REML criterion at convergence: 77738
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--6.9654 -0.4497  0.1032  0.6000  2.8946 
+   Min     1Q Median     3Q    Max 
+-6.965 -0.450  0.103  0.600  2.895 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 31.42    5.605   
- Residual              57.64    7.592   
+ person_id (Intercept) 31.4     5.60    
+ Residual              57.6     7.59    
 Number of obs: 11000, groups:  person_id, 1000
 
 Fixed effects:
-                Estimate Std. Error t value
-(Intercept)      65.0000     0.1915 339.502
-poly(Week, 3)1 -347.4464     7.5920 -45.765
-poly(Week, 3)2   -6.9694     7.5920  -0.918
-poly(Week, 3)3  -10.3752     7.5920  -1.367
+               Estimate Std. Error t value
+(Intercept)      65.000      0.191  339.50
+poly(Week, 3)1 -347.446      7.592  -45.76
+poly(Week, 3)2   -6.969      7.592   -0.92
+poly(Week, 3)3  -10.375      7.592   -1.37
 
 Correlation of Fixed Effects:
             (Intr) p(W,3)1 p(W,3)2
@@ -3770,10 +3771,10 @@ Models:
 fit_week: Anxiety ~ 1 + Week + (1 | person_id)
 fit_week_2: Anxiety ~ 1 + poly(Week, 2) + (1 | person_id)
 fit_week_3: Anxiety ~ 1 + poly(Week, 3) + (1 | person_id)
-           npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_week      4 77765 77794 -38878    77757                     
-fit_week_2    5 77766 77802 -38878    77756 0.8428  1     0.3586
-fit_week_3    6 77766 77810 -38877    77754 1.8679  1     0.1717</code></pre>
+           npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_week      4 77765 77794 -38878     77757                    
+fit_week_2    5 77766 77802 -38878     77756  0.84  1       0.36
+fit_week_3    6 77766 77810 -38877     77754  1.87  1       0.17</code></pre>
 </div>
 </div>
 <p>Given the lack of polynomial effects, we will stick with just the linear effect in <code>fit_week</code>.</p>
@@ -3910,24 +3911,24 @@ Table&nbsp;5: Model for the Combined Effects of Week and Meditation
 Formula: Anxiety ~ 1 + Week * meditation_hours + (1 | person_id)
    Data: d
 
-REML criterion at convergence: 61358.3
+REML criterion at convergence: 61358
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.0746 -0.6355  0.0015  0.6369  4.4524 
+   Min     1Q Median     3Q    Max 
+-4.075 -0.635  0.001  0.637  4.452 
 
 Random effects:
  Groups    Name        Variance Std.Dev.
- person_id (Intercept) 29.50    5.431   
- Residual              11.36    3.370   
+ person_id (Intercept) 29.5     5.43    
+ Residual              11.4     3.37    
 Number of obs: 11000, groups:  person_id, 1000
 
 Fixed effects:
-                       Estimate Std. Error t value
-(Intercept)           71.866534   0.194086 370.281
-Week                  -0.041797   0.015228  -2.745
-meditation_hours      -0.267135   0.011141 -23.978
-Week:meditation_hours -0.170020   0.001884 -90.265
+                      Estimate Std. Error t value
+(Intercept)           71.86653    0.19409  370.28
+Week                  -0.04180    0.01523   -2.74
+meditation_hours      -0.26713    0.01114  -23.98
+Week:meditation_hours -0.17002    0.00188  -90.26
 
 Correlation of Fixed Effects:
             (Intr) Week   mdttn_
@@ -3939,9 +3940,9 @@ Wk:mdttn_hr  0.290 -0.745 -0.836</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
------------------------------------------------------------------------------------
-61370.252 | 61370.260 | 61414.086 |      0.885 |      0.588 | 0.722 | 3.219 | 3.370</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+-----------------------------------------------------------------------------
+61370.3 | 61370.3 | 61414.1 |      0.885 |      0.588 | 0.722 | 3.219 | 3.370</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb170"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit_week_x_meditation)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -3974,9 +3975,9 @@ computed using a Wald t-distribution approximation.</code></pre>
 Models:
 fit_meditation: Anxiety ~ 1 + Week + meditation_hours + (1 | person_id)
 fit_week_x_meditation: Anxiety ~ 1 + Week * meditation_hours + (1 | person_id)
-                      npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)    
-fit_meditation           5 67309 67345 -33649    67299                         
-fit_week_x_meditation    6 61342 61386 -30665    61330 5968.7  1  &lt; 2.2e-16 ***
+                      npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_meditation           5 67309 67345 -33649     67299                        
+fit_week_x_meditation    6 61342 61386 -30665     61330  5969  1     &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -4138,26 +4139,26 @@ Formula: Anxiety ~ Week * meditation_hours + therapist_support + ((1 |
     person_id) + (0 + Week | person_id))
    Data: d
 
-REML criterion at convergence: 61325.2
+REML criterion at convergence: 61325
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.0529 -0.6342  0.0016  0.6357  4.4314 
+   Min     1Q Median     3Q    Max 
+-4.053 -0.634  0.002  0.636  4.431 
 
 Random effects:
- Groups      Name        Variance  Std.Dev.
- person_id   (Intercept) 28.414902 5.33056 
- person_id.1 Week         0.005105 0.07145 
- Residual                11.303273 3.36203 
+ Groups      Name        Variance Std.Dev.
+ person_id   (Intercept) 28.4152  5.3306  
+ person_id.1 Week         0.0051  0.0714  
+ Residual                11.3033  3.3620  
 Number of obs: 11000, groups:  person_id, 1000
 
 Fixed effects:
-                       Estimate Std. Error t value
-(Intercept)           71.847112   0.191278 375.616
-Week                  -0.041067   0.015396  -2.667
-meditation_hours      -0.265533   0.011158 -23.797
-therapist_support     -1.011291   0.173201  -5.839
-Week:meditation_hours -0.170138   0.001888 -90.134
+                      Estimate Std. Error t value
+(Intercept)           71.84711    0.19128  375.61
+Week                  -0.04107    0.01540   -2.67
+meditation_hours      -0.26553    0.01116  -23.80
+therapist_support     -1.01129    0.17320   -5.84
+Week:meditation_hours -0.17014    0.00189  -90.13
 
 Correlation of Fixed Effects:
             (Intr) Week   mdttn_ thrps_
@@ -4170,9 +4171,9 @@ Wk:mdttn_hr  0.295 -0.738 -0.836  0.004</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
------------------------------------------------------------------------------------
-61341.222 | 61341.235 | 61399.668 |      0.888 |      0.607 | 0.715 | 3.203 | 3.362</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+-----------------------------------------------------------------------------
+61341.2 | 61341.2 | 61399.7 |      0.888 |      0.605 | 0.717 | 3.203 | 3.362</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href="#cb183-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_support, fit_week_random, <span class="at">refit =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -4180,9 +4181,9 @@ AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Si
 Models:
 fit_support: Anxiety ~ Week * meditation_hours + therapist_support + (1 | person_id)
 fit_week_random: Anxiety ~ Week * meditation_hours + therapist_support + ((1 | person_id) + (0 + Week | person_id))
-                npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)
-fit_support        7 61340 61392 -30663    61326                     
-fit_week_random    8 61341 61400 -30663    61325 1.2712  1     0.2595</code></pre>
+                npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)
+fit_support        7 61340 61392 -30663     61326                    
+fit_week_random    8 61341 61400 -30663     61325  1.27  1       0.26</code></pre>
 </div>
 </div>
 <p>There is not a significant effect here. Note the use of <code>refit = FALSE</code> in the <code>anova</code> function. This is good practice when comparing models that differ only in their random effects.</p>
@@ -4195,43 +4196,41 @@ Formula: Anxiety ~ Week * meditation_hours + therapist_support + ((1 |
     person_id) + (0 + meditation_hours | person_id))
    Data: d
 
-REML criterion at convergence: 61323.8
+REML criterion at convergence: 61324
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--4.0732 -0.6349  0.0008  0.6351  4.4356 
+   Min     1Q Median     3Q    Max 
+-4.073 -0.635  0.001  0.635  4.436 
 
 Random effects:
- Groups      Name             Variance  Std.Dev.
- person_id   (Intercept)      28.580662 5.34609 
- person_id.1 meditation_hours  0.002205 0.04696 
- Residual                     11.287908 3.35975 
+ Groups      Name             Variance Std.Dev.
+ person_id   (Intercept)      28.5759  5.3456  
+ person_id.1 meditation_hours  0.0022  0.0469  
+ Residual                     11.2881  3.3598  
 Number of obs: 11000, groups:  person_id, 1000
 
 Fixed effects:
-                       Estimate Std. Error t value
-(Intercept)           71.847721   0.191808 374.581
-Week                  -0.041972   0.015251  -2.752
-meditation_hours      -0.265514   0.011376 -23.339
-therapist_support     -0.999116   0.173555  -5.757
-Week:meditation_hours -0.169966   0.001904 -89.250
+                      Estimate Std. Error t value
+(Intercept)            71.8477     0.1918  374.60
+Week                   -0.0420     0.0152   -2.75
+meditation_hours       -0.2655     0.0114  -23.34
+therapist_support      -0.9991     0.1735   -5.76
+Week:meditation_hours  -0.1700     0.0019  -89.25
 
 Correlation of Fixed Effects:
             (Intr) Week   mdttn_ thrps_
 Week        -0.398                     
 medittn_hrs -0.350  0.621              
 thrpst_sppr  0.016 -0.002 -0.019       
-Wk:mdttn_hr  0.295 -0.746 -0.829  0.002
-optimizer (nloptwrap) convergence code: 0 (OK)
-Model failed to converge with max|grad| = 0.00610441 (tol = 0.002, component 1)</code></pre>
+Wk:mdttn_hr  0.295 -0.746 -0.829  0.002</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb187"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb187-1"><a href="#cb187-1" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">model_performance</span>(fit_meditation_random)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
------------------------------------------------------------------------------------
-61339.774 | 61339.787 | 61398.220 |      0.888 |      0.605 | 0.717 | 3.200 | 3.360</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+-----------------------------------------------------------------------------
+61339.8 | 61339.8 | 61398.2 |      0.888 |      0.604 | 0.718 | 3.200 | 3.360</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb189"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb189-1"><a href="#cb189-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_support, fit_meditation_random, <span class="at">refit =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -4239,9 +4238,9 @@ AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Si
 Models:
 fit_support: Anxiety ~ Week * meditation_hours + therapist_support + (1 | person_id)
 fit_meditation_random: Anxiety ~ Week * meditation_hours + therapist_support + ((1 | person_id) + (0 + meditation_hours | person_id))
-                      npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)  
-fit_support              7 61340 61392 -30663    61326                       
-fit_meditation_random    8 61340 61398 -30662    61324 2.7192  1    0.09915 .
+                      npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)  
+fit_support              7 61340 61392 -30663     61326                      
+fit_meditation_random    8 61340 61398 -30662     61324  2.72  1      0.099 .
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -4283,9 +4282,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 Models:
 fit_support: Anxiety ~ Week * meditation_hours + therapist_support + (1 | person_id)
 fit_3_way_interaction: Anxiety ~ Week * meditation_hours * therapist_support + (1 | person_id)
-                      npar   AIC   BIC logLik deviance  Chisq Df Pr(&gt;Chisq)    
-fit_support              7 61311 61362 -30648    61297                         
-fit_3_way_interaction   10 61296 61369 -30638    61276 20.502  3  0.0001336 ***
+                      npar   AIC   BIC logLik -2*log(L) Chisq Df Pr(&gt;Chisq)    
+fit_support              7 61311 61362 -30648     61297                        
+fit_3_way_interaction   10 61296 61369 -30638     61276  20.5  3    0.00013 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -77,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-39abb488c744aa6aedbd5656a9a21900.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e724da110bdae597037ae8cfa31bc2e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -565,29 +568,29 @@ e_{ti}&amp;\sim\mathcal{N}(0, \sigma_e^2)
 Formula: reading ~ month + months_after_assessment + (month | student_id)
    Data: d
 
-REML criterion at convergence: 55114.2
+REML criterion at convergence: 54686
 
 Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.5558 -0.6564 -0.0032  0.6559  3.7833 
+   Min     1Q Median     3Q    Max 
+-4.124 -0.648  0.017  0.634  3.572 
 
 Random effects:
- Groups     Name        Variance Std.Dev. Corr
- student_id (Intercept) 16.0131  4.0016       
-            month        0.1654  0.4067   0.06
- Residual                4.0621  2.0155       
+ Groups     Name        Variance Std.Dev. Corr  
+ student_id (Intercept) 15.972   3.997          
+            month        0.153   0.392    -0.02 
+ Residual                3.921   1.980          
 Number of obs: 12000, groups:  student_id, 500
 
 Fixed effects:
                         Estimate Std. Error t value
-(Intercept)              0.25808    0.18546   1.392
-month                    0.49303    0.01953  25.242
-months_after_assessment  0.51036    0.01108  46.074
+(Intercept)              -0.2275     0.1850   -1.23
+month                     0.5090     0.0189   26.97
+months_after_assessment   0.5004     0.0109   45.88
 
 Correlation of Fixed Effects:
             (Intr) month 
-month       -0.028       
-mnths_ftr_s  0.179 -0.338</code></pre>
+month       -0.102       
+mnths_ftr_s  0.176 -0.345</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>parameters<span class="sc">::</span><span class="fu">model_parameters</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -595,26 +598,26 @@ mnths_ftr_s  0.179 -0.338</code></pre>
 
 Parameter               | Coefficient |   SE |        95% CI | t(11993) |      p
 --------------------------------------------------------------------------------
-(Intercept)             |        0.26 | 0.19 | [-0.11, 0.62] |     1.39 | 0.164 
-month                   |        0.49 | 0.02 | [ 0.45, 0.53] |    25.24 | &lt; .001
-months after assessment |        0.51 | 0.01 | [ 0.49, 0.53] |    46.07 | &lt; .001
+(Intercept)             |       -0.23 | 0.19 | [-0.59, 0.14] |    -1.23 | 0.219 
+month                   |        0.51 | 0.02 | [ 0.47, 0.55] |    26.97 | &lt; .001
+months after assessment |        0.50 | 0.01 | [ 0.48, 0.52] |    45.88 | &lt; .001
 
 # Random Effects
 
 Parameter                         | Coefficient
 -----------------------------------------------
 SD (Intercept: student_id)        |        4.00
-SD (month: student_id)            |        0.41
-Cor (Intercept~month: student_id) |        0.06
-SD (Residual)                     |        2.02</code></pre>
+SD (month: student_id)            |        0.39
+Cor (Intercept~month: student_id) |       -0.02
+SD (Residual)                     |        1.98</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>performance<span class="sc">::</span><span class="fu">model_performance</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># Indices of model performance
 
-AIC       |      AICc |       BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
------------------------------------------------------------------------------------
-55128.189 | 55128.198 | 55179.937 |      0.951 |      0.376 | 0.922 | 1.932 | 2.015</code></pre>
+AIC     |    AICc |     BIC | R2 (cond.) | R2 (marg.) |   ICC |  RMSE | Sigma
+-----------------------------------------------------------------------------
+54699.9 | 54699.9 | 54751.7 |      0.950 |      0.408 | 0.916 | 1.898 | 1.980</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>report<span class="sc">::</span><span class="fu">report</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -623,16 +626,16 @@ to predict reading with month and months_after_assessment (formula: reading ~
 month + months_after_assessment). The model included month as random effects
 (formula: ~month | student_id). The model's total explanatory power is
 substantial (conditional R2 = 0.95) and the part related to the fixed effects
-alone (marginal R2) is of 0.38. The model's intercept, corresponding to month =
-0 and months_after_assessment = 0, is at 0.26 (95% CI [-0.11, 0.62], t(11993) =
-1.39, p = 0.164). Within this model:
+alone (marginal R2) is of 0.41. The model's intercept, corresponding to month =
+0 and months_after_assessment = 0, is at -0.23 (95% CI [-0.59, 0.14], t(11993)
+= -1.23, p = 0.219). Within this model:
 
-  - The effect of month is statistically significant and positive (beta = 0.49,
-95% CI [0.45, 0.53], t(11993) = 25.24, p &lt; .001; Std. beta = 0.37, 95% CI
-[0.34, 0.40])
+  - The effect of month is statistically significant and positive (beta = 0.51,
+95% CI [0.47, 0.55], t(11993) = 26.97, p &lt; .001; Std. beta = 0.40, 95% CI
+[0.37, 0.43])
   - The effect of months after assessment is statistically significant and
-positive (beta = 0.51, 95% CI [0.49, 0.53], t(11993) = 46.07, p &lt; .001; Std.
-beta = 0.25, 95% CI [0.24, 0.27])
+positive (beta = 0.50, 95% CI [0.48, 0.52], t(11993) = 45.88, p &lt; .001; Std.
+beta = 0.26, 95% CI [0.25, 0.27])
 
 Standardized parameters were obtained by fitting the model on a standardized
 version of the dataset. 95% Confidence Intervals (CIs) and p-values were
@@ -751,7 +754,7 @@ computed using a Wald t-distribution approximation.</code></pre>
   term                    significant
   &lt;chr&gt;                         &lt;dbl&gt;
 1 month                          1   
-2 months_after_assessment        0.93</code></pre>
+2 months_after_assessment        0.94</code></pre>
 </div>
 </div>
 <p>I usually start with a small number of replications (e.g., 10) to make sure the function is working as intended. Then I increase the replications by powers of 10 (100, 1000, 10000) until the analysis produces stable estimates and does not take too long to run.</p>

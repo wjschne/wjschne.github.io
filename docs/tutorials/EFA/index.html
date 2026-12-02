@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -97,10 +100,10 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0ce18a2bd9f051833941378007507968.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e411c68b73ee2972ea91c3039fd34fd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -442,7 +445,7 @@ Table&nbsp;1: Big Five Inventory Personality Items
 <div class="cell-output cell-output-stdout">
 <pre><code># Rotated loadings from Factor Analysis (oblimin-rotation)
 
-Variable                                  |       PA2 |   PA1 |       PA3
+Variable                                  |       PA2 |   PA3 |       PA5
 -------------------------------------------------------------------------
 Am indifferent to the feelings of others. |      0.19 | -0.16 |      0.07
 Inquire about others' well-being.         | -7.83e-03 |  0.01 |      0.07
@@ -469,7 +472,7 @@ Carry the conversation to a higher level. |     -0.03 | -0.10 |      0.02
 Spend time reflecting on things.          |      0.08 |  0.36 |     -0.02
 Will not probe deeply into a subject.     |      0.16 | -0.11 |     -0.04
 
-Variable                                  |       PA5 |       PA4 | Complexity | Uniqueness
+Variable                                  |       PA1 |       PA4 | Complexity | Uniqueness
 -------------------------------------------------------------------------------------------
 Am indifferent to the feelings of others. |     -0.43 | -9.00e-03 |       1.78 |       0.81
 Inquire about others' well-being.         |      0.65 |      0.03 |       1.03 |       0.55
@@ -496,7 +499,7 @@ Carry the conversation to a higher level. |      0.04 |      0.64 |       1.06 |
 Spend time reflecting on things.          |      0.13 |      0.40 |       2.29 |       0.73
 Will not probe deeply into a subject.     |      0.06 |     -0.47 |       1.39 |       0.77
 
-The 5 latent factors (oblimin rotation) accounted for 42.19% of the total variance of the original data (PA2 = 10.50%, PA1 = 8.76%, PA3 = 8.38%, PA5 = 8.32%, PA4 = 6.22%).</code></pre>
+The 5 latent factors (oblimin rotation) accounted for 42.19% of the total variance of the original data (PA2 = 10.50%, PA3 = 8.76%, PA5 = 8.38%, PA1 = 8.32%, PA4 = 6.22%).</code></pre>
 </div>
 </div>
 <p>The amount of output can be overwhelming. Let’s simplify it by sorting the output by the strongest loadings in each factor and removing all loadings smaller than .2.</p>
@@ -507,7 +510,7 @@ The 5 latent factors (oblimin rotation) accounted for 42.19% of the total varian
 <div class="cell-output cell-output-stdout">
 <pre><code># Rotated loadings from Factor Analysis (oblimin-rotation)
 
-Variable                                  |  PA2 |   PA1 |   PA3 |   PA5
+Variable                                  |  PA5 |   PA1 |   PA4 |   PA2
 ------------------------------------------------------------------------
 Get angry easily.                         | 0.83 |       |       |      
 Get irritated easily.                     | 0.78 |       |       |      
@@ -534,7 +537,7 @@ Am full of ideas.                         |      |       |       |
 Will not probe deeply into a subject.     |      |       |       |      
 Spend time reflecting on things.          |      |  0.36 |       |      
 
-Variable                                  |   PA4 | Complexity | Uniqueness
+Variable                                  |   PA3 | Complexity | Uniqueness
 ---------------------------------------------------------------------------
 Get angry easily.                         |       |       1.07 |       0.33
 Get irritated easily.                     |       |       1.03 |       0.40
@@ -561,7 +564,7 @@ Am full of ideas.                         |  0.55 |       1.08 |       0.66
 Will not probe deeply into a subject.     | -0.47 |       1.39 |       0.77
 Spend time reflecting on things.          |  0.40 |       2.29 |       0.73
 
-The 5 latent factors (oblimin rotation) accounted for 42.19% of the total variance of the original data (PA2 = 10.50%, PA1 = 8.76%, PA3 = 8.38%, PA5 = 8.32%, PA4 = 6.22%).</code></pre>
+The 5 latent factors (oblimin rotation) accounted for 42.19% of the total variance of the original data (PA5 = 10.50%, PA1 = 8.76%, PA4 = 8.38%, PA2 = 8.32%, PA3 = 6.22%).</code></pre>
 </div>
 </div>
 <p>Also, we can see the patterns more easily in the data if we color table so that small loadings have faint colors.</p>
@@ -628,11 +631,11 @@ The 5 latent factors (oblimin rotation) accounted for 42.19% of the total varian
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fa</span>(d_bfi, <span class="at">nfactors =</span> <span class="dv">5</span>, <span class="at">fm =</span> <span class="st">"pa"</span>)<span class="sc">$</span>Phi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         PA2     PA1     PA3     PA5      PA4
-PA2  1.00000  0.2282 -0.1897 -0.0733  0.03735
-PA1  0.22822  1.0000 -0.2204 -0.3185 -0.18808
-PA3 -0.18967 -0.2204  1.0000  0.2160  0.18971
-PA5 -0.07330 -0.3185  0.2160  1.0000  0.26729
+<pre><code>         PA3     PA1     PA5     PA2      PA4
+PA3  1.00000  0.2282 -0.1897 -0.0733  0.03735
+PA1  0.22823  1.0000 -0.2204 -0.3185 -0.18808
+PA5 -0.18967 -0.2204  1.0000  0.2160  0.18971
+PA2 -0.07330 -0.3185  0.2160  1.0000  0.26729
 PA4  0.03735 -0.1881  0.1897  0.2673  1.00000</code></pre>
 </div>
 </div>
@@ -677,7 +680,7 @@ PA4  0.03735 -0.1881  0.1897  0.2673  1.00000</code></pre>
 <pre><code>Factor Analysis using method =  pa
 Call: fa(r = d_bfi, nfactors = 6, fm = "pa")
 Standardized loadings (pattern matrix) based upon correlation matrix
-                                            PA2   PA1   PA3   PA5   PA4   PA6
+                                            PA5   PA3   PA4   PA1   PA2   PA6
 Get angry easily.                          0.84                              
 Get irritated easily.                      0.83                              
 Have frequent mood swings.                 0.67                              
@@ -728,7 +731,7 @@ Will not probe deeply into a subject.     0.34 0.66 2.0
 Know how to captivate people.             0.48 0.52 2.9
 Spend time reflecting on things.          0.27 0.73 2.4
 
-                       PA2  PA1  PA3  PA5  PA4  PA6
+                       PA5  PA3  PA4  PA1  PA2  PA6
 SS loadings           2.46 2.14 2.04 1.88 1.57 0.69
 Proportion Var        0.10 0.09 0.08 0.08 0.07 0.03
 Cumulative Var        0.10 0.19 0.28 0.35 0.42 0.45
@@ -736,12 +739,12 @@ Proportion Explained  0.23 0.20 0.19 0.17 0.15 0.06
 Cumulative Proportion 0.23 0.43 0.62 0.79 0.94 1.00
 
  With factor correlations of 
-      PA2   PA1   PA3   PA5   PA4   PA6
-PA2  1.00  0.25 -0.19 -0.11  0.03  0.12
-PA1  0.25  1.00 -0.21 -0.29 -0.20 -0.10
-PA3 -0.19 -0.21  1.00  0.19  0.19  0.01
-PA5 -0.11 -0.29  0.19  1.00  0.26  0.15
-PA4  0.03 -0.20  0.19  0.26  1.00  0.08
+      PA5   PA3   PA4   PA1   PA2   PA6
+PA5  1.00  0.25 -0.19 -0.11  0.03  0.12
+PA3  0.25  1.00 -0.21 -0.29 -0.20 -0.10
+PA4 -0.19 -0.21  1.00  0.19  0.19  0.01
+PA1 -0.11 -0.29  0.19  1.00  0.26  0.15
+PA2  0.03 -0.20  0.19  0.26  1.00  0.08
 PA6  0.12 -0.10  0.01  0.15  0.08  1.00
 
 Mean item complexity =  1.7
@@ -753,7 +756,7 @@ df of  the model are 147  and the objective function was  0.34
 The root mean square of the residuals (RMSR) is  0.02 
 The df corrected root mean square of the residuals is  0.03 
 
-The harmonic n.obs is  2760 with the empirical chi square  579.3  with prob &lt;  1.2e-52 
+The harmonic n.obs is  2760 with the empirical chi square  289.7  with prob &lt;  2.2e-11 
 The total n.obs was  2800  with Likelihood Chi Square =  960.3  with prob &lt;  1.7e-119 
 
 Tucker Lewis Index of factoring reliability =  0.921
@@ -761,10 +764,10 @@ RMSEA index =  0.044  and the 90 % confidence intervals are  0.042 0.047
 BIC =  -206.5
 Fit based upon off diagonal values = 0.99
 Measures of factor score adequacy             
-                                                   PA2  PA1  PA3  PA5  PA4  PA6
-Correlation of (regression) scores with factors   0.93 0.89 0.88 0.87 0.85 0.74
-Multiple R square of scores with factors          0.86 0.79 0.78 0.76 0.72 0.55
-Minimum correlation of possible factor scores     0.72 0.58 0.56 0.53 0.44 0.10</code></pre>
+                                                   PA5  PA3  PA4  PA1  PA2  PA6
+Correlation of (regression) scores with factors   0.90 0.82 0.85 0.81 0.80 0.71
+Multiple R square of scores with factors          0.82 0.67 0.72 0.65 0.64 0.51
+Minimum correlation of possible factor scores     0.64 0.34 0.45 0.31 0.29 0.02</code></pre>
 </div>
 </div>
 <p>The output does not all fit so the loadings for PA6 are below the loadings of the other factors.</p>
