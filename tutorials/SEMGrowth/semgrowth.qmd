@@ -2489,7 +2489,7 @@ sb_7 ~~ tau_1 * sb_7
 sb_8 ~~ tau_1 * sb_8
 "
 
-fit_6 <- growth(m_6, data = d_belong)
+fit_6 <- growth(m_6, data = d_belong |> mutate(bullied = (bullied == "Yes")* 1))
 parameters(fit_6, component = "all")
 
 test_likelihoodratio(fit_0, fit_1, fit_2, fit_3, fit_4, fit_5, fit_6)

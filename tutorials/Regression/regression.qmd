@@ -10,6 +10,7 @@ engine: knitr
 execute: 
   freeze: true
   cache: true
+bibliography: "../../bibliography.yaml"
 knitr:
   opts_chunk: 
     out-width: 100%
@@ -567,6 +568,29 @@ compare_performance(m1, m2)
 There are several packages that automate the production of pretty regression tables. There is a trade-off here between ease of use and getting exactly what you want. If you are okay with a function's defaults and the programmer's choices, then there is no problem. If you want full control of the display, you are best off creating your own functions or adapting existing functions. 
 
 :::{.panel-tabset}
+## apa7
+
+The [apa7 package](https://wjschne.github.io/apa7/) [@schneiderApa7FacilitateWriting2025] is flexible because it is built on flextable.
+
+```{r apa7}
+apa7::apa_parameters(m1) |> 
+  apa7::apa_flextable()
+```
+
+You can customize as needed.
+
+```{r}
+apa7::apa_parameters(m2) |> 
+  rename(Predictors = Variable) |> 
+  mutate(Predictors = c("Intercept", "Parent Height", "Gender (Female = 0, Male = 1)")) |> 
+  apa7::apa_flextable()
+  
+```
+
+
+:::
+
+:::{.panel-tabset}
 
 ## sjPlot
 
@@ -618,7 +642,7 @@ m2 %>%
 
 ## flextable
 
-A primary advantage of the flextable package is that it is compatible with MS Word's .docx format as well as .html and .pdf.
+The [flextable](https://ardata-fr.github.io/flextable-book/) package is flexible in that it can deliver almost any table you want. A primary advantage of the flextable package is that it is compatible with MS Word's .docx format as well as .html and .pdf.
 
 ```{r flextable}
 m2 %>% 
