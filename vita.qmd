@@ -121,9 +121,12 @@ make_authors <- function(authors) {
   
 }
 
-make_editors <- function(editors) {
-  map_chr(editors, function(d) {
+make_editors <- function(editors, book_author) {
+  
+  map2_chr(editors, book_author, function(d, b) {
+    if (is.null(d)) d <- b
     s <- ifelse(nrow(d) > 1, "s", "")
+    
     mutate(
       d,
       given = str_extract_all(
@@ -471,7 +474,7 @@ jsonlite::read_json("data/My Chapters.json", simplifyVector = T) %>%
   mutate(
     year = flatten(year) %>% as.integer(),
     author = make_authors(author),
-    editor = make_editors(editor),
+    editor = make_editors(editor, `container-author`),
     pubid = str_remove(note, "pubid\\:"),
     page = str_replace(page, "-", "&ndash;"),
     edition = na2empty(
@@ -507,7 +510,7 @@ jsonlite::read_json("data/My Testreviews.json", simplifyVector = T) %>%
   mutate(
     year = flatten(year) %>% as.integer(),
     author = make_authors(author),
-    editor = make_editors(editor),
+    editor = make_editors(editor, author),
     citation = glue::glue(
       '<div class="csl-entry">{author} ({year}). {title}. In {editor} <em>{book}</em>. {publisher}.</div>'
     )

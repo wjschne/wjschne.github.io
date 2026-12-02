@@ -147,7 +147,7 @@ Applying [`apa_flextable`](https://wjschne.github.io/apa7/reference/apa_flextabl
 ```{r}
 #| label: apaparamtersm2flextable
 apa_parameters(m2) |> 
-  apa_flextable() 
+  apa_flextable(note = TRUE) 
 ```
 
 The `apa_format_columns` function and a few others like `apa_parameters`, `apa_performance`, and `apa_compare_performance` can process the output of the `lm` function.
@@ -165,11 +165,10 @@ m <- list(`Model 1` = m1,
           `Model 2` = m2) 
 
 d_parameters <- apa_parameters(
-  m, 
-  predictor_parameters = c(
-    "Coefficient", 
-    "Std_Coefficient", 
-    "SE"))
+  m,
+  performance_parameters = NULL,
+  predictor_parameters = c("Coefficient", "Std_Coefficient", "SE")
+)
 
 d_performance <- apa_performance_comparison(
   m,

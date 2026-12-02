@@ -1,7 +1,6 @@
 ---
 title: A Gentle, Non-Technical Introduction to Factor Analysis
 date: '2014-01-13'
-engine: knitr
 categories: 
   - statistics
 description: "Discovering Underlying Dimensions in Data"
@@ -10,8 +9,8 @@ tags:
   - statistics
 knitr: 
   opts_chunk: 
-    dev: ragg_png
     echo: false
+    cache: false
 ---
 
 ```{r setup, include=FALSE}
@@ -21,8 +20,8 @@ library(ggtext)
 library(gt)
 library(GPArotation)
 myfont <- "Roboto Condensed"
-fills <- class_color(viridis::viridis(4, .6, .2, .8))
-fills@brightness <- .55
+fills <- class_color(viridis::viridis(4, 0.6, 0.2, 0.8))
+fills@brightness <- 0.55
 fills@red
 
 d_items <- "
@@ -33,7 +32,7 @@ Items                                 	1   	2   	3   	4   	5   	6
 4. has stomachaches frequently        	0.42	0.38	0.36	1.00	0.77	0.77
 5. is anxious about many things       	0.39	0.34	0.34	0.77	1.00	0.74
 6. appears sad much of the time       	0.37	0.34	0.32	0.77	0.74	1.00" %>%
-	readr::read_tsv()
+  readr::read_tsv()
 ```
 
 When measuring characteristics of physical objects, there may be some disagreement about the best methods to use but there is little disagreement about which dimensions are being measured. We know that we are measuring length when we use a ruler and we know that we are measuring temperature when we use a thermometer. It is true that heating some materials makes them expand but we are virtually never confused about whether heat and length represent distinct dimensions that are independent of each other. That is, they are independent of each other in the sense that things can be cold and long, cold and short, hot and long, or hot and short.
@@ -51,30 +50,37 @@ All else being equal, a simple theory is better than a complicated theory. There
 #| fig-width: 7
 #| fig-height: 7
 d <- tibble::tribble(
-        ~tests, ~Vocabulary, ~Grammar, ~Arithmetic, ~Geometry,
-  "Vocabulary",          1L,       0L,          0L,        0L,
-     "Grammar",          0L,       1L,          0L,        0L,
-  "Arithmetic",          0L,       0L,          1L,        0L,
-    "Geometry",          0L,       0L,          0L,        1L
-  ) 
+  ~tests       , ~Vocabulary , ~Grammar , ~Arithmetic , ~Geometry ,
+  "Vocabulary" , 1L          , 0L       , 0L          , 0L        ,
+  "Grammar"    , 0L          , 1L       , 0L          , 0L        ,
+  "Arithmetic" , 0L          , 0L       , 1L          , 0L        ,
+  "Geometry"   , 0L          , 0L       , 0L          , 1L
+)
 
-d %>% 
-  column_to_rownames("tests") %>% 
-  corrr::as_cordf(diagonal = T) %>% 
-  corrr::stretch() %>% 
-  mutate(x = fct_inorder(x),
-         y = fct_inorder(y) %>% fct_rev(),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
-  ggplot(aes(x,y)) +
+d %>%
+  column_to_rownames("tests") %>%
+  corrr::as_cordf(diagonal = T) %>%
+  corrr::stretch() %>%
+  mutate(
+    x = fct_inorder(x),
+    y = fct_inorder(y) %>% fct_rev(),
+    color = ifelse(r < .5, "gray20", "gray95")
+  ) %>%
+  ggplot(aes(x, y)) +
   geom_tile(aes(alpha = I(r)), linewidth = .5, fill = fills@mean) +
-  geom_text(aes(label = round_probability(r), color = I(color)), family = myfont, size = 18, size.unit = "pt") +
+  geom_text(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = 18,
+    size.unit = "pt"
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank()) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(legend.position = "none", panel.grid.major = element_blank()) +
   scale_fill_continuous()
 ```
 
@@ -85,7 +91,8 @@ In @fig-independent, the theoretical model that would be implied is that there a
 #| fig-width: 7
 #| fig-height: 4.6
 ggdiagram(font_family = myfont) +
-  {l <- ob_circle(radius = 2 / sqrt(pi)) %>%
+  {
+    l <- ob_circle(radius = 2 / sqrt(pi)) %>%
       ob_array(
         k = 4,
         sep = .5,
@@ -97,19 +104,24 @@ ggdiagram(font_family = myfont) +
         ),
         fill = fills,
         color = NA
-      )} +
-  {o <- ob_ellipse(m1 = 12) %>% ob_array(
-      4,
-      4,
-      label = ob_label(
-        d$tests,
-        color = "white",
-        fill = NA,
-        size = 14
-      ),
-      fill = fills,
-      color = NA
-    ) %>% place(l, "below", 2)} +
+      )
+  } +
+  {
+    o <- ob_ellipse(m1 = 12) %>%
+      ob_array(
+        4,
+        4,
+        label = ob_label(
+          d$tests,
+          color = "white",
+          fill = NA,
+          size = 14
+        ),
+        fill = fills,
+        color = NA
+      ) %>%
+      place(l, "below", 2)
+  } +
   connect(
     l,
     o,
@@ -121,8 +133,6 @@ ggdiagram(font_family = myfont) +
       size = 14
     )
   )
-
-
 ```
 
 Of course, you probably recognize that it is very unlikely that the correlations between these tests would be 0. Therefore, imagine that the correlation between the vocabulary and grammar tests is quite high: .81. This means that high scorers on vocabulary are likely to also score high on grammar and low scorers on vocabulary are likely to score low on grammar. The correlation between arithmetic and geometry is .81 also. Furthermore, the correlations between the language tests and the mathematics tests is 0. The new correlation matrix is in @tbl-independent2.
@@ -132,33 +142,37 @@ Of course, you probably recognize that it is very unlikely that the correlations
 #| fig-width: 7
 #| fig-height: 7
 d <- tibble::tribble(
-        ~tests, ~Vocabulary, ~Grammar, ~Arithmetic, ~Geometry,
-  "Vocabulary",          1L,       .81,          0L,        0L,
-     "Grammar",          .81,       1L,          0L,        0L,
-  "Arithmetic",          0L,       0L,          1L,        .81,
-    "Geometry",          0L,       0L,          .81,        1L
-  ) 
+  ~tests       , ~Vocabulary , ~Grammar , ~Arithmetic , ~Geometry ,
+  "Vocabulary" , 1L          ,  .81     , 0L          , 0L        ,
+  "Grammar"    ,  .81        , 1L       , 0L          , 0L        ,
+  "Arithmetic" , 0L          , 0L       , 1L          ,  .81      ,
+  "Geometry"   , 0L          , 0L       ,  .81        , 1L
+)
 
-d %>% 
-  column_to_rownames("tests") %>% 
-  corrr::as_cordf(diagonal = T) %>% 
-  corrr::stretch() %>% 
-  mutate(x = fct_inorder(x),
-         y = fct_inorder(y) %>% fct_rev(),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
-  ggplot(aes(x,y)) +
+d %>%
+  column_to_rownames("tests") %>%
+  corrr::as_cordf(diagonal = T) %>%
+  corrr::stretch() %>%
+  mutate(
+    x = fct_inorder(x),
+    y = fct_inorder(y) %>% fct_rev(),
+    color = ifelse(r < .5, "gray20", "gray95")
+  ) %>%
+  ggplot(aes(x, y)) +
   geom_tile(aes(alpha = I(r)), linewidth = .5, fill = fills@mean) +
-  geom_text(aes(label = round_probability(r), color = I(color)), 
-            family = myfont, 
-            size = 18, 
-            size.unit = "pt") +
+  geom_text(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = 18,
+    size.unit = "pt"
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank()) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(legend.position = "none", panel.grid.major = element_blank()) +
   scale_fill_continuous()
 ```
 
@@ -170,19 +184,23 @@ Factor analysis would suggest that we have measured not 4 distinct abilities but
 #| fig-height: 5.3
 
 p <- ggdiagram(font_family = myfont) +
-  {o <- ob_ellipse(m1 = 12) %>% ob_array(
-      4,
-      .5,
-      label = ob_label(
-        d$tests,
-        color = "white",
-        fill = NA,
-        size = 14
-      ),
-      fill = fills,
-      color = NA
-    ) } +
-  {lang <- ob_circle(
+  {
+    o <- ob_ellipse(m1 = 12) %>%
+      ob_array(
+        4,
+        .5,
+        label = ob_label(
+          d$tests,
+          color = "white",
+          fill = NA,
+          size = 14
+        ),
+        fill = fills,
+        color = NA
+      )
+  } +
+  {
+    lang <- ob_circle(
       fill = fills[1:2]@mean,
       color = NA,
       radius = sqrt(2) * 2 / sqrt(pi),
@@ -193,8 +211,10 @@ p <- ggdiagram(font_family = myfont) +
         size = 20
       )
     ) %>%
-      place(o[1:2]@bounding_box, "above", 2)} +
-  {math <- ob_circle(
+      place(o[1:2]@bounding_box, "above", 2)
+  } +
+  {
+    math <- ob_circle(
       fill = fills[3:4]@mean,
       color = NA,
       radius = sqrt(2) * 2 / sqrt(pi),
@@ -205,7 +225,8 @@ p <- ggdiagram(font_family = myfont) +
         size = 20
       )
     ) %>%
-      place(o[3:4]@bounding_box, "above", 2)} +
+      place(o[3:4]@bounding_box, "above", 2)
+  } +
   connect(
     lang,
     o[1:2],
@@ -229,7 +250,6 @@ p <- ggdiagram(font_family = myfont) +
     )
   )
 p
-
 ```
 
 Now imagine that the correlations between all 4 tests is equally high, as shown in @tbl-general. That is, for example, vocabulary is just as strongly correlated with geometry as it is with grammar.
@@ -239,33 +259,37 @@ Now imagine that the correlations between all 4 tests is equally high, as shown 
 #| fig-width: 7
 #| fig-height: 7
 d <- tibble::tribble(
-        ~tests, ~Vocabulary, ~Grammar, ~Arithmetic, ~Geometry,
-  "Vocabulary",          1L,       .81,          .81,        .81,
-     "Grammar",          .81,       1L,          .81,        .81,
-  "Arithmetic",          .81,       .81,          1L,        .81,
-    "Geometry",          .81,       .81,          .81,        1L
-  ) 
+  ~tests       , ~Vocabulary , ~Grammar , ~Arithmetic , ~Geometry ,
+  "Vocabulary" , 1L          ,  .81     ,  .81        ,  .81      ,
+  "Grammar"    ,  .81        , 1L       ,  .81        ,  .81      ,
+  "Arithmetic" ,  .81        ,  .81     , 1L          ,  .81      ,
+  "Geometry"   ,  .81        ,  .81     ,  .81        , 1L
+)
 
-d %>% 
-  column_to_rownames("tests") %>% 
-  corrr::as_cordf(diagonal = T) %>% 
-  corrr::stretch() %>% 
-  mutate(x = fct_inorder(x),
-         y = fct_inorder(y) %>% fct_rev(),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
-  ggplot(aes(x,y)) +
+d %>%
+  column_to_rownames("tests") %>%
+  corrr::as_cordf(diagonal = T) %>%
+  corrr::stretch() %>%
+  mutate(
+    x = fct_inorder(x),
+    y = fct_inorder(y) %>% fct_rev(),
+    color = ifelse(r < .5, "gray20", "gray95")
+  ) %>%
+  ggplot(aes(x, y)) +
   geom_tile(aes(alpha = I(r)), linewidth = .5, fill = fills@mean) +
-  geom_text(aes(label = round_probability(r), color = I(color)), 
-            family = myfont, 
-            size = 18, 
-            size.unit = "pt") +
+  geom_text(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = 18,
+    size.unit = "pt"
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank()) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(legend.position = "none", panel.grid.major = element_blank()) +
   scale_fill_continuous()
 ```
 
@@ -276,21 +300,24 @@ In this case, factor analysis would suggest that the simplest explanation for th
 #| fig-width: 7
 #| fig-height: 7
 
-
 ggdiagram(font_family = myfont) +
-  {o <- ob_ellipse(m1 = 12) %>% ob_array(
-      4,
-      .5,
-      label = ob_label(
-        d$tests,
-        color = "white",
-        fill = NA,
-        size = 14
-      ),
-      fill = fills,
-      color = NA
-    ) } +
-  {g <- ob_circle(
+  {
+    o <- ob_ellipse(m1 = 12) %>%
+      ob_array(
+        4,
+        .5,
+        label = ob_label(
+          d$tests,
+          color = "white",
+          fill = NA,
+          size = 14
+        ),
+        fill = fills,
+        color = NA
+      )
+  } +
+  {
+    g <- ob_circle(
       fill = fills@mean,
       color = NA,
       radius = 2 * 2 / sqrt(pi),
@@ -301,22 +328,23 @@ ggdiagram(font_family = myfont) +
         size = 32
       )
     ) %>%
-      place(o@bounding_box, "above", 3)} +
-  {loadings <- connect(
-    g,
-    o,
-    color = fills@mean,
-    resect = 2
-  ) } +
+      place(o@bounding_box, "above", 3)
+  } +
+  {
+    loadings <- connect(
+      g,
+      o,
+      color = fills@mean,
+      resect = 2
+    )
+  } +
   ob_label(
-      round_probability(.9, phantom_text = "."),
-      angle = 0,
-      size = 14,
-      color = fills@mean
-    ) %>% 
-  place(loadings@line@point_at_y(loadings[2]@midpoint()@y), 
-        sep = 0)
-
+    round_probability(.9, phantom_text = "."),
+    angle = 0,
+    size = 14,
+    color = fills@mean
+  ) %>%
+    place(loadings@line@point_at_y(loadings[2]@midpoint()@y), sep = 0)
 ```
 
 In reality, if you were to actually measure these 4 abilities, the results would not be so clear. It is likely that all of the correlations would be positive and substantially above 0. It is also likely that the language subtests would correlate more strongly with each other than with the mathematical subtests. The new correlation matrix is in @tbl-hierarchical.
@@ -326,33 +354,37 @@ In reality, if you were to actually measure these 4 abilities, the results would
 #| fig-width: 7
 #| fig-height: 7
 d <- tibble::tribble(
-        ~tests, ~Vocabulary, ~Grammar, ~Arithmetic, ~Geometry,
-  "Vocabulary",          1L,       .81,          .52,        .52,
-     "Grammar",          .81,       1L,          .52,        .52,
-  "Arithmetic",          .52,       .52,          1L,        .81,
-    "Geometry",          .52,       .52,          .81,        1L
-  ) 
+  ~tests       , ~Vocabulary , ~Grammar , ~Arithmetic , ~Geometry ,
+  "Vocabulary" , 1L          ,  .81     ,  .52        ,  .52      ,
+  "Grammar"    ,  .81        , 1L       ,  .52        ,  .52      ,
+  "Arithmetic" ,  .52        ,  .52     , 1L          ,  .81      ,
+  "Geometry"   ,  .52        ,  .52     ,  .81        , 1L
+)
 
-d %>% 
-  column_to_rownames("tests") %>% 
-  corrr::as_cordf(diagonal = T) %>% 
-  corrr::stretch() %>% 
-  mutate(x = fct_inorder(x),
-         y = fct_inorder(y) %>% fct_rev(),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
-  ggplot(aes(x,y)) +
+d %>%
+  column_to_rownames("tests") %>%
+  corrr::as_cordf(diagonal = T) %>%
+  corrr::stretch() %>%
+  mutate(
+    x = fct_inorder(x),
+    y = fct_inorder(y) %>% fct_rev(),
+    color = ifelse(r < .5, "gray20", "gray95")
+  ) %>%
+  ggplot(aes(x, y)) +
   geom_tile(aes(alpha = I(r)), linewidth = .5, fill = fills@mean) +
-  geom_text(aes(label = round_probability(r), color = I(color)), 
-            family = myfont, 
-            size = 18, 
-            size.unit = "pt") +
+  geom_text(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = 18,
+    size.unit = "pt"
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank()) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(legend.position = "none", panel.grid.major = element_blank()) +
   scale_fill_continuous()
 ```
 
@@ -362,9 +394,10 @@ Given the correlations in @tbl-hierarchical, factor analysis would suggest that 
 #| fig-width: 7
 #| fig-height: 9.87
 #| fig-cap: "A Hierarchical Model of Academic Abilities"
-a <- bind(c(math,lang))
-p +   
-  {g <- ob_circle(
+a <- bind(c(math, lang))
+p +
+  {
+    g <- ob_circle(
       fill = fills@mean,
       color = NA,
       radius = 2 * 2 / sqrt(pi),
@@ -375,10 +408,20 @@ p +
         size = 32
       )
     ) %>%
-      place(a@bounding_box, "above", 1.7)} +
-  connect(g, a, color = g@fill, resect = 2, label = ob_label(round_probability(.8), color = g@fill, angle = 0, size = 14))
-
-
+      place(a@bounding_box, "above", 1.7)
+  } +
+  connect(
+    g,
+    a,
+    color = g@fill,
+    resect = 2,
+    label = ob_label(
+      round_probability(.8),
+      color = g@fill,
+      angle = 0,
+      size = 14
+    )
+  )
 ```
 
 # Exploratory Factor Analysis
@@ -401,22 +444,32 @@ If we give this questionnaire to a large, representative sample of parents, we c
 #| fig-height: 4
 #| tbl-cap: Correleations Among Rating Scale Items
 
-
-d_items %>% 
-  pivot_longer(-Items, values_to = "r") %>% 
-  mutate(name = factor(name),
-         Items = fct_inorder(Items) %>% fct_rev(),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
-  ggplot(aes(name,Items)) +
+d_items %>%
+  pivot_longer(-Items, values_to = "r") %>%
+  mutate(
+    name = factor(name),
+    Items = fct_inorder(Items) %>% fct_rev(),
+    color = ifelse(r < .5, "gray20", "gray95")
+  ) %>%
+  ggplot(aes(name, Items)) +
   geom_tile(aes(alpha = I(r)), linewidth = .5, fill = fills@mean) +
-  geom_text(aes(label = round_probability(r), color = I(color)), family = myfont, size = 18, size.unit = "pt") +
+  geom_text(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = 18,
+    size.unit = "pt"
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank(), axis.text.y = element_text(hjust = 0)) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(
+    legend.position = "none",
+    panel.grid.major = element_blank(),
+    axis.text.y = element_text(hjust = 0)
+  ) +
   scale_fill_continuous()
 ```
 
@@ -425,30 +478,40 @@ Using this set of correlation coefficients, factor analysis suggests that there 
 ```{r tbl-loadings}
 #| tbl-cap: "EFA Loadings for Behavioral Items"
 
-fit <- d_items %>% 
-  tibble::column_to_rownames("Items") %>% 
-  `colnames<-`(rownames(.)) %>% 
+fit <- d_items %>%
+  tibble::column_to_rownames("Items") %>%
+  `colnames<-`(rownames(.)) %>%
   psych::fa(2, fm = "pa")
-fit$loadings[,] %>% 
-  as.data.frame() %>% 
-  tibble::rownames_to_column("Items") %>% 
-  rename(`Factor 1` = PA1, `Factor 2` = PA2) %>% 
-  mutate(Items = fct_inorder(Items) %>% fct_rev()) %>% 
-  pivot_longer(-Items, values_to = "r") %>% 
-  mutate(name = factor(name),
-         color = ifelse(r < .5, "gray20", "gray95")) %>% 
+fit$loadings[,] %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("Items") %>%
+  rename(`Factor 1` = PA1, `Factor 2` = PA2) %>%
+  mutate(Items = fct_inorder(Items) %>% fct_rev()) %>%
+  pivot_longer(-Items, values_to = "r") %>%
+  mutate(name = factor(name), color = ifelse(r < .5, "gray20", "gray95")) %>%
   ggplot(aes(name, Items)) +
   geom_tile(aes(alpha = I(abs(r))), linewidth = .5, fill = fills@mean) +
-  geom_richtext(aes(label = round_probability(r), color = I(color)), family = myfont, size = .8 * 18 / ggplot2::.pt, fill = NA, label.color = NA, hjust = 1, nudge_x = .22) +
+  geom_richtext(
+    aes(label = round_probability(r), color = I(color)),
+    family = myfont,
+    size = .8 * 18 / ggplot2::.pt,
+    fill = NA,
+    label.color = NA,
+    hjust = 1,
+    nudge_x = .22
+  ) +
   geom_vline(xintercept = 0:4 + .5, color = "gray80") +
   geom_hline(yintercept = 0:4 + .5, color = "gray80") +
   scale_x_discrete(NULL, position = "top") +
   scale_y_discrete(NULL) +
   coord_equal() +
-  theme_minimal(base_size = 18, base_family = myfont) + 
-  theme(legend.position = "none", panel.grid.major = element_blank(), axis.text.y = element_text(hjust = 0)) + 
+  theme_minimal(base_size = 18, base_family = myfont) +
+  theme(
+    legend.position = "none",
+    panel.grid.major = element_blank(),
+    axis.text.y = element_text(hjust = 0)
+  ) +
   scale_fill_continuous()
-  
 ```
 
 Factor analysis tells us which items "load" on which factors but it cannot interpret the meaning of the factors. Usually researchers look at all of the items that load on a factor and use their intuition or knowledge of theory to identify what the items have in common. In this case, Factor 1 could receive any number of names such as *Conduct Problems*, *Acting Out*, or *Externalizing Behaviors*. Likewise, Factor 2 could be called *Mood Problems*, *Negative Affectivity*, or *Internalizing Behaviors*. Thus, the problems on this behavior rating scale can be summarized fairly efficiently with just 2 scores. 
@@ -476,26 +539,42 @@ A graphical representation of a hypothesis in confirmatory factor analysis is ca
 
 ```{r fig-gwm}
 #| fig-cap: General Working Memory
-ggdiagram(font_family = myfont) + 
-  {ob <- ob_rectangle(width = 2.75, 
-                      height = .5, 
-                      fill = fills@mean, 
-                      color = NA,
-                      vertex_radius = unit(5, "pt")) %>% 
-    ob_array(8, 
-             sep = .1, 
-             where = "south" 
-             )} +
-  ob_label(c(paste0("Short-Term Memory ", 1:3), 
-             "Digits Forward", 
-             "Digits Backward", 
-             paste0("Executive Control ", 1:3)),
-           ob@center, 
-           size = 18,
-           fill = NA,
-           color = "white") +
-  {gmw <- ob_circle(fill = fills@mean, color = NA, label =  ob_label("Working<br>Memory<br>Capacity", fill = NA, size = 18, color = "white")) %>% 
-    place(ob@bounding_box@east,where = "right", 2)} +
+ggdiagram(font_family = myfont) +
+  {
+    ob <- ob_rectangle(
+      width = 2.75,
+      height = .5,
+      fill = fills@mean,
+      color = NA,
+      vertex_radius = unit(5, "pt")
+    ) %>%
+      ob_array(8, sep = .1, where = "south")
+  } +
+  ob_label(
+    c(
+      paste0("Short-Term Memory ", 1:3),
+      "Digits Forward",
+      "Digits Backward",
+      paste0("Executive Control ", 1:3)
+    ),
+    ob@center,
+    size = 18,
+    fill = NA,
+    color = "white"
+  ) +
+  {
+    gmw <- ob_circle(
+      fill = fills@mean,
+      color = NA,
+      label = ob_label(
+        "Working<br>Memory<br>Capacity",
+        fill = NA,
+        size = 18,
+        color = "white"
+      )
+    ) %>%
+      place(ob@bounding_box@east, where = "right", 2)
+  } +
   connect(gmw, ob@east, color = fills@mean, resect = 2)
 ```
 
@@ -506,53 +585,68 @@ The path diagram would look like this (the curved arrow allows for the possibili
 
 ```{r fig-gwm2}
 #| fig-cap: Two-Factors of Working Memory, Model 1
-ggdiagram(font_family = myfont) + 
-  {ob <- ob_rectangle(width = 2.75, 
-                      height = .5, 
-                      color = NA,
-                      vertex_radius = unit(5, "pt")) %>% 
-    ob_array(8, 
-             sep = .1, 
-             where = "south", 
-             fill = fills[c(rep(1,5), rep(3, 3))]
-             )} +
-  ob_label(c(paste0("Short-Term Memory ", 1:3), 
-             "Digits Forward", 
-             "Digits Backward", 
-             paste0("Executive Control ", 1:3)),
-           ob@center, 
-           size = 18,
-           fill = NA,
-           color = "white") +
-    {
-      sts <- ob_circle(
-        fill = fills[1],
-        color = NA,
-        label =  ob_label(
-          "Short-Term<br>Storage Capacity",
-          fill = NA,
-          size = 18,
-          color = "white"
-        )
-      ) %>%
-        place(ob[1:5]@bounding_box@east, where = "right", 2)
-    } +
-      connect(sts, ob[1:5]@east, color = fills[1], resect = 2) +
+ggdiagram(font_family = myfont) +
   {
-      ec <- ob_circle(
-        fill = fills[3],
-        color = NA,
-        label =  ob_label(
-          "Executive<br>Control",
-          fill = NA,
-          size = 18,
-          color = "white"
-        )
-      ) %>%
-        place(ob[6:8]@bounding_box@east, where = "right", 2)
+    ob <- ob_rectangle(
+      width = 2.75,
+      height = .5,
+      color = NA,
+      vertex_radius = unit(5, "pt")
+    ) %>%
+      ob_array(
+        8,
+        sep = .1,
+        where = "south",
+        fill = fills[c(rep(1, 5), rep(3, 3))]
+      )
   } +
-      connect(ec, ob[6:8]@east, color = fills[3], resect = 2) +
-  ob_covariance(sts, ec, resect = 1, color = fills[c(1,3)]@mean, linewidth = .75)
+  ob_label(
+    c(
+      paste0("Short-Term Memory ", 1:3),
+      "Digits Forward",
+      "Digits Backward",
+      paste0("Executive Control ", 1:3)
+    ),
+    ob@center,
+    size = 18,
+    fill = NA,
+    color = "white"
+  ) +
+  {
+    sts <- ob_circle(
+      fill = fills[1],
+      color = NA,
+      label = ob_label(
+        "Short-Term<br>Storage Capacity",
+        fill = NA,
+        size = 18,
+        color = "white"
+      )
+    ) %>%
+      place(ob[1:5]@bounding_box@east, where = "right", 2)
+  } +
+  connect(sts, ob[1:5]@east, color = fills[1], resect = 2) +
+  {
+    ec <- ob_circle(
+      fill = fills[3],
+      color = NA,
+      label = ob_label(
+        "Executive<br>Control",
+        fill = NA,
+        size = 18,
+        color = "white"
+      )
+    ) %>%
+      place(ob[6:8]@bounding_box@east, where = "right", 2)
+  } +
+  connect(ec, ob[6:8]@east, color = fills[3], resect = 2) +
+  ob_covariance(
+    sts,
+    ec,
+    resect = 1,
+    color = fills[c(1, 3)]@mean,
+    linewidth = .75
+  )
 ```
 
 ## Digits Forward and Digits Backward measure different abilities. 
@@ -561,53 +655,68 @@ If Digits Forward is primarily a measure of Short-Term Storage, and Digits Backw
 
 ```{r fig-gwm3}
 #| fig-cap: Two-Factors of Working Memory, Model 2
-ggdiagram(font_family = myfont) + 
-  {ob <- ob_rectangle(width = 2.75, 
-                      height = .5, 
-                      color = NA,
-                      vertex_radius = unit(5, "pt")) %>% 
-    ob_array(8, 
-             sep = .1, 
-             where = "south", 
-             fill = fills[c(rep(1,4), rep(3, 4))]
-             )} +
-  ob_label(c(paste0("Short-Term Memory ", 1:3), 
-             "Digits Forward", 
-             "Digits Backward", 
-             paste0("Executive Control ", 1:3)),
-           ob@center, 
-           size = 18,
-           fill = NA,
-           color = "white") +
-    {
-      sts <- ob_circle(
-        fill = fills[1],
-        color = NA,
-        label =  ob_label(
-          "Short-Term<br>Storage Capacity",
-          fill = NA,
-          size = 18,
-          color = "white"
-        )
-      ) %>%
-        place(ob[1:4]@bounding_box@east, where = "right", 2)
-    } +
-      connect(sts, ob[1:4]@east, color = fills[1], resect = 2) +
+ggdiagram(font_family = myfont) +
   {
-      ec <- ob_circle(
-        fill = fills[3],
-        color = NA,
-        label =  ob_label(
-          "Executive<br>Control",
-          fill = NA,
-          size = 18,
-          color = "white"
-        )
-      ) %>%
-        place(ob[5:8]@bounding_box@east, where = "right", 2)
+    ob <- ob_rectangle(
+      width = 2.75,
+      height = .5,
+      color = NA,
+      vertex_radius = unit(5, "pt")
+    ) %>%
+      ob_array(
+        8,
+        sep = .1,
+        where = "south",
+        fill = fills[c(rep(1, 4), rep(3, 4))]
+      )
   } +
-      connect(ec, ob[5:8]@east, color = fills[3], resect = 2) +
-  ob_covariance(sts, ec, resect = 1, color = fills[c(1,3)]@mean, linewidth = .75)
+  ob_label(
+    c(
+      paste0("Short-Term Memory ", 1:3),
+      "Digits Forward",
+      "Digits Backward",
+      paste0("Executive Control ", 1:3)
+    ),
+    ob@center,
+    size = 18,
+    fill = NA,
+    color = "white"
+  ) +
+  {
+    sts <- ob_circle(
+      fill = fills[1],
+      color = NA,
+      label = ob_label(
+        "Short-Term<br>Storage Capacity",
+        fill = NA,
+        size = 18,
+        color = "white"
+      )
+    ) %>%
+      place(ob[1:4]@bounding_box@east, where = "right", 2)
+  } +
+  connect(sts, ob[1:4]@east, color = fills[1], resect = 2) +
+  {
+    ec <- ob_circle(
+      fill = fills[3],
+      color = NA,
+      label = ob_label(
+        "Executive<br>Control",
+        fill = NA,
+        size = 18,
+        color = "white"
+      )
+    ) %>%
+      place(ob[5:8]@bounding_box@east, where = "right", 2)
+  } +
+  connect(ec, ob[5:8]@east, color = fills[3], resect = 2) +
+  ob_covariance(
+    sts,
+    ec,
+    resect = 1,
+    color = fills[c(1, 3)]@mean,
+    linewidth = .75
+  )
 ```
 
 

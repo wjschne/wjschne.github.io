@@ -32,8 +32,8 @@ library(ggdiagram)
 library(showtext)
 library(ragg)
 library(mvtnorm)
-
-
+library(reticulate)
+py_require("scipy")
 font_add_google("Dosis", "Dosis")
 showtext_auto()
 ```
@@ -118,7 +118,7 @@ pp <- rbind(gv@center@xy,
   pp
   
   
-ggdiagram()
+
 ```
 
 Both tests are measured with the standard score metric (mean = 100, SD = 15). Because these tests are intended to measure the same ability, we are surprised to see that they differ by 20 points (20 standard score points = 1⅓ standard deviations). How common is it for tests that allegedly measure the same thing to differ by 20 points or more?
