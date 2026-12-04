@@ -7,8 +7,6 @@ bibliography: apa7.bib
 # Citations in table notes are inside the tables, where margin references
 # cannot go, so this post lists its references at the end
 citation-location: document
-execute:
-  cache: true
 ---
 
 ```{r}
@@ -21,24 +19,43 @@ knitr::knit_meta_add(list(gdtools::gfontHtmlDependency(
   subset = c("latin", "latin-ext", "greek")
 )))
 library(apa7)
+library(ggdiagram)
 
 apa7_defaults(font_family = "Open Sans", line_spacing = 1.5)
 # References for the citations in table notes
 apa7_write_bib("apa7.bib")
 ```
 
-Tables made with [apa7](https://wjschne.github.io/apa7/) are ready for publication by default, but they are also easy to customize. In version 0.3.0, apa7 now covers most of the tables in a typical psychology paper: the sample description, the main analyses, the follow-up tests, and the psychometric evidence for the measures. 
+Tables made with [apa7](https://wjschne.github.io/apa7/) are ready for publication by default, but they are also easy to customize. In version 0.3.0, apa7 now covers most of the tables in a typical psychology paper: the sample description, the main analyses, the follow-up tests, and the psychometric evidence for the measures.
+
+The apa7 package relies heavily on the [easystats](https://easystats.github.io/easystats/) family of packages to perform initial formatting of data analyses and on [flextable](https://ardata-fr.github.io/flextable-book/) to create tables that render equally well in .docx, .pdf, and .html formats.
+
+The apa7 package can be installed from CRAN:
 
 ```{r}
 #| eval: false
 install.packages("apa7")
 ```
 
-## How it works
+## Overview
 
-Every table follows the same pattern. Fit a model with the usual R functions, give it to an `apa_*()` function, and print the result. In a Quarto or R Markdown document, the result is a [flextable](https://ardata-fr.github.io/flextable-book/) formatted in APA style, which renders to Word, HTML, and PDF. In the console, it is a tibble, so you can filter or rearrange rows before printing. `apa_flextable(note = TRUE)` adds a table note that apa7 writes for you.
++--------------------------------------------------------+--------------------------------+
+| Step                                                   | Example                        |
++:=======================================================+:===============================+
+| 1\. Import, process, and analyze data as usual         | `d <- read_csv("my_data.csv")` |
+|                                                        |                                |
+|                                                        | `fit <- lm(y ~ x, data = d)`   |
++--------------------------------------------------------+--------------------------------+
+| 2\. Convert fit object to tibble with `apa_*` function | `tb <- apa_parameters(fit)`    |
++--------------------------------------------------------+--------------------------------+
+| 3\. Create APA-style table with `apa_flextable`        | `ft <- apa_flextable(tb)`      |
++--------------------------------------------------------+--------------------------------+
+
+If needed, you can process the tibble after step 2 with the usual R functions (e.g., `mutate`). After step 3, the flextable output can be further customized with [flextable functions](https://davidgohel.github.io/flextable/reference/index.html).
 
 If you write whole papers in Quarto, apa7 works with my [apaquarto](https://wjschne.github.io/apaquarto/) extension, which formats the rest of the document in APA style.
+
+## Examples
 
 Most examples below use the `Garcia` data set in the psych package, from an experiment by Garcia et al. ([2010](https://doi.org/10.1002/ejsp.644)). Participants read about a woman who was denied a promotion because of sex discrimination and who either did not protest, protested as an individual, or protested on behalf of women collectively. Participants rated how much they liked her and how angry they felt toward her, and their perceptions of how pervasive sexism is were also measured.
 
@@ -49,7 +66,7 @@ d$protest <- factor(d$protest, levels = 0:2,
                     labels = c("None", "Individual", "Collective"))
 ```
 
-## Table 1: Describing the sample
+## Describing the sample
 
 `apa_descriptives()` makes the first table of most empirical papers: *M* (*SD*) for continuous variables and *n* (%) for categorical variables, with a column for each group. With `test = "auto"`, it adds a test of the group differences, choosing Fisher's exact test over the chi-square test when expected counts are small.
 
@@ -60,9 +77,9 @@ apa_descriptives(d, c(liking, anger, sexism), by = protest, test = "auto") |>
   apa_flextable(note = TRUE, table_width = "landscape")
 ```
 
-## Regression, one model or several
+## Regression
 
-`apa_parameters()` makes coefficient tables. Give it a named list of models, and it makes a hierarchical regression table, with *R*^2^, &Delta;*R*^2^, and the test of each step in rows below each model.
+`apa_parameters()` makes coefficient tables. Give it a named list of models, and it makes a hierarchical regression table, with *R*^2^, Δ*R*^2^, and the test of each step in rows below each model.
 
 ```{r}
 #| label: hierarchical
@@ -77,7 +94,7 @@ list(`Model 1` = m1, `Model 2` = m2, `Model 3` = m3) |>
 
 The same function works for far more than `lm()`. I list the supported models [below](#what-else-is-supported).
 
-## ANOVA and what comes after it
+## ANOVA and Follow-Up Tests
 
 `apa_anova()` makes ANOVA source tables, including repeated-measures and mixed designs, Type 2 and 3 sums of squares via the car package, and multivariate analyses of variance.
 
@@ -113,7 +130,7 @@ apa_slopes(fit_mod, trend = `Negative Emotions`, by = Age) |>
   apa_flextable(note = TRUE)
 ```
 
-## Everyday hypothesis tests
+## Simple Hypothesis Tests
 
 `apa_htest()` runs *t* tests, Wilcoxon tests, correlation tests, and chi-square tests on several variables at once and puts them in one table with their effect sizes. Paired tests use `Pair()` in the formula (e.g., `Pair(pre, post) ~ 1`). In this example from the psychTools package, participants rated their mood after watching a sad film or a comedy.
 
@@ -133,9 +150,9 @@ apa_htest(d_film, `Positive Affect` + `Negative Affect` + `Tense Arousal` ~ Film
   apa_flextable(note = TRUE, table_width = "landscape")
 ```
 
-## Psychometrics
+## Reliability and Structural Models
 
-Several new functions report the evidence for a measure's reliability and structure. `apa_reliability()` makes reliability and item analysis tables, with &alpha; and &omega; for each scale.
+Several new functions report the evidence for a measure's reliability and structure. `apa_reliability()` makes reliability and item analysis tables, with α and ω for each scale.
 
 ```{r}
 #| label: reliability
@@ -154,7 +171,7 @@ apa_reliability(
   apa_flextable(note = TRUE)
 ```
 
-For exploratory factor analysis, `apa_n_factors()` shows how many factors each retention method suggests, `apa_loadings()` makes the loading matrix, and `apa_factor_cor()` makes the table of factor correlations. Here are the loadings of the Big Five items, with each item's text in place of its code, small loadings hidden, and each item's largest loading in bold.
+For exploratory factor analysis, `apa_n_factors()` shows how many factors each retention method suggests, `apa_loadings()` makes the loading matrix, and `apa_factor_cor()` makes the table of factor correlations. Here are the loadings of the Big Five items, with each item's text in place of its code.
 
 ```{r}
 #| label: loadings
@@ -180,13 +197,14 @@ fit_bfi <- psych::fa(d_bfi, nfactors = 5, fm = "pa")
 
 apa_loadings(
   fit_bfi,
-  factor_names = c("Neuroticism", "Extraversion", "Conscientiousness",
-                   "Agreeableness", "Openness"),
-  format_variable_names = FALSE,
-  min_loading = .30,
-  bold_max = TRUE
+  factor_names = c("N", "E", "C", "A", "O"),
+  format_variable_names = FALSE, 
+  min_loading = 0.3
 ) |> 
-  apa_flextable(note = TRUE, table_width = "landscape")
+  apa_flextable(note = paste0(
+    "N = Neuroticism, E = Extraversion, C = Conscientiousness, ", 
+    "A = Agreeableness, O = Openness to Experience"), 
+    auto_format_columns = FALSE)
 ```
 
 For confirmatory factor analysis and structural equation models, apa7 now works with [lavaan](https://lavaan.ugent.be/). `apa_parameters()` makes tables of standardized loadings, paths, and correlations, `apa_performance()` makes tables of fit indices, and `apa_performance_comparison()` compares nested models, such as the steps of a measurement invariance analysis.
@@ -215,7 +233,7 @@ apa_performance_comparison(
   apa_flextable(note = TRUE, table_width = "landscape")
 ```
 
-## Notes that write themselves
+## Automatic Table Notes
 
 Writing table notes is tedious, and they are easy to get wrong when an analysis changes. `apa_note()`, which `apa_flextable(note = TRUE)` calls, writes the note from the analysis itself. Depending on the table, the note gives the sample size, defines every abbreviation in the headers, names the robust standard errors, the degrees-of-freedom approximation, or the estimator, says how *p*-values were adjusted, and explains how the values were computed. You can use the note as is, add to it, or take it apart sentence by sentence.
 
@@ -226,28 +244,41 @@ Some notes cite the article that describes a method, as the notes for the contra
 apa7_write_bib("apa7.bib")
 ```
 
-```yaml
+``` yaml
 bibliography: [references.bib, apa7.bib]
 ```
 
-## What else is supported
+## What else is supported {#what-else-is-supported}
 
 `apa_parameters()` and `apa_performance()` work with these kinds of models, in addition to linear and logistic regression:
 
-| Kind of model | Packages and functions |
-|:--------------|:-----------------------|
-| Generalized linear models | `glm()` (including Poisson and negative binomial), ordinal regression with `MASS::polr()` and `ordinal::clm()` |
-| Multinomial logistic regression | `nnet::multinom()` |
-| Zero-inflated and hurdle models | `pscl::zeroinfl()`, `pscl::hurdle()` |
-| Beta regression | `betareg::betareg()` |
-| Quantile and robust regression | `quantreg::rq()`, `MASS::rlm()`, `robustbase::lmrob()` |
-| Survival models | `survival::coxph()`, `survival::survreg()` |
-| Mixed models | `lme4::lmer()`, `lme4::glmer()`, `glmmTMB::glmmTMB()`, `nlme::lme()`, `ordinal::clmm()` |
-| Generalized additive models | `mgcv::gam()`, `mgcv::bam()` |
-| Generalized estimating equations | `geepack::geeglm()` |
-| Multivariate regression | `lm(cbind(y1, y2) ~ x)` |
-| Structural equation models | `lavaan::cfa()`, `lavaan::sem()`, including multiple groups |
-| Meta-analysis | `metafor::rma()`, `metafor::rma.mv()` |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Kind of model                    | Packages and functions                                                                                         |
++:=================================+:===============================================================================================================+
+| Generalized linear models        | `glm()` (including Poisson and negative binomial), ordinal regression with `MASS::polr()` and `ordinal::clm()` |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Multinomial logistic regression  | `nnet::multinom()`                                                                                             |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Zero-inflated and hurdle models  | `pscl::zeroinfl()`, `pscl::hurdle()`                                                                           |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Beta regression                  | `betareg::betareg()`                                                                                           |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Quantile and robust regression   | `quantreg::rq()`, `MASS::rlm()`, `robustbase::lmrob()`                                                         |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Survival models                  | `survival::coxph()`, `survival::survreg()`                                                                     |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Mixed models                     | `lme4::lmer()`, `lme4::glmer()`, `glmmTMB::glmmTMB()`, `nlme::lme()`, `ordinal::clmm()`                        |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Generalized additive models      | `mgcv::gam()`, `mgcv::bam()`                                                                                   |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Generalized estimating equations | `geepack::geeglm()`                                                                                            |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Multivariate regression          | `lm(cbind(y1, y2) ~ x)`                                                                                        |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Structural equation models       | `lavaan::cfa()`, `lavaan::sem()`, including multiple groups                                                    |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
+| Meta-analysis                    | `metafor::rma()`, `metafor::rma.mv()`                                                                          |
++----------------------------------+----------------------------------------------------------------------------------------------------------------+
 
 There are also tables for collinearity diagnostics (`apa_collinearity()`), and for subgroup analyses and publication bias in meta-analyses (`apa_subgroups()` and `apa_publication_bias()`). `apa_cor()` can now show Spearman, Kendall, robust, partial, and multilevel correlations.
 
@@ -264,12 +295,12 @@ apa7_defaults(page_width = "a4", font_size = 11, line_spacing = 1.5)
 
 A few changes can make existing tables look different:
 
-* Tables of lists of models put the model comparison statistics in rows below each model rather than in columns. Use `performance_layout = "columns"` for the earlier layout.
-* Notes put non-breaking spaces around equals signs and other comparison signs (e.g., *N*&nbsp;=&nbsp;129), so that an equation is never split across lines.
-* `apa_loadings()` returns a table that renders as a flextable, and small loadings are blank rather than `NA`.
+- Tables of lists of models put the model comparison statistics in rows below each model rather than in columns. Use `performance_layout = "columns"` for the earlier layout.
+- Notes put non-breaking spaces around equals signs and other comparison signs (e.g., *N* = 129), so that an equation is never split across lines.
+- `apa_loadings()` returns a table that renders as a flextable, and small loadings are blank rather than `NA`.
 
 The [NEWS](https://wjschne.github.io/apa7/news/) page lists every change.
 
 ## Learn more
 
-The [apa7 website](https://wjschne.github.io/apa7/) has an article for each kind of table, with many more options than I could show here. If something doesn't work the way you expect, or a table you need is missing, please [open an issue on GitHub](https://github.com/wjschne/apa7/issues) or email me at [schneider@temple.edu](mailto:schneider@temple.edu).
+The [apa7 website](https://wjschne.github.io/apa7/) has an article for each kind of table, with many more options than I could show here. If something doesn't work the way you expect, or a table you need is missing, please [open an issue on GitHub](https://github.com/wjschne/apa7/issues) or email me at [schneider\@temple.edu](mailto:schneider@temple.edu).
