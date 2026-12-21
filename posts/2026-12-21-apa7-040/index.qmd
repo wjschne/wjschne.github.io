@@ -1,0 +1,242 @@
+---
+title: "apa7 0.4.0: Bayesian, Causal, and Survey Models, and Labels Set Once"
+description: "Version 0.4.0 of the apa7 package for R makes APA-style tables for Bayesian regression, causal mediation, instrumental-variable and fixed-effects models, survey-weighted models, and multiply imputed data, puts different hypothesis tests in one table, and names variables by labels set once."
+date: "2026-12-21"
+categories: ["R", "apa7", "APA Style"]
+bibliography: apa7.bib
+# Citations in table notes are inside the tables, where margin references
+# cannot go, so this post lists its references at the end
+citation-location: document
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Open Sans, from Google Fonts, so that tables look the same in every browser
+gdtools::register_gfont("Open Sans", subset = c("latin", "latin-ext", "greek"))
+knitr::knit_meta_add(list(gdtools::gfontHtmlDependency(
+  "Open Sans",
+  subset = c("latin", "latin-ext", "greek")
+)))
+library(apa7)
+
+apa7_defaults(font_family = "Open Sans", line_spacing = 1.5)
+# References for the citations in table notes
+apa7_write_bib("apa7.bib")
+```
+
+Three weeks ago, [version 0.3.0](../2026-12-01-apa7-030/) of [apa7](https://wjschne.github.io/apa7/) covered most of the tables in a typical psychology paper. Version 0.4.0 handles a wider variety of analyses: Bayesian regression, causal mediation, the instrumental-variable and fixed-effects models of economists and policy researchers, survey-weighted models, and regressions pooled over multiply imputed data sets. Hypothesis tests of different kinds can share one table, and variables can be named by labels that are set once for every table in a document.
+
+As before, apa7 relies on the [easystats](https://easystats.github.io/easystats/) packages to extract the results and on [flextable](https://ardata-fr.github.io/flextable-book/) to make tables that render well in .docx, .pdf, and .html formats. Install it from CRAN:
+
+```{r}
+#| eval: false
+install.packages("apa7")
+```
+
+## Name your variables once
+
+Variable names in data are written for code (e.g., `job_seek`), not for readers. apa7 has always tidied them, and now it lets you name them yourself, once, for every table and note in the document:
+
+```{r}
+#| label: labels
+apa7_defaults(labels = c(
+  treat = "Workshop",
+  job_seek = "Job-search self-efficacy",
+  depress2 = "Depression",
+  econ_hard = "Economic hardship"
+))
+```
+
+The labels are used wherever the variables appear: in the rows of descriptive and correlation tables, in the terms of coefficient and ANOVA tables (e.g., an interaction becomes "Workshop × Economic hardship"), and in the notes. A `labels` argument in each table function adds to them or overrides them for one table.
+
+Data imported from SPSS, Stata, or SAS with the [haven](https://haven.tidyverse.org/) package usually come with labels already, stored in each variable's `"label"` attribute. apa7 now uses these labels automatically, in model tables too.
+
+Unlabeled variables are formatted as before, except that apa7 now writes code-like names in sentence case: `reading_comp` and `ReadingComp` become "Reading comp", while `SAT_V` keeps its capitals, and names already written for display (e.g., "Reading comprehension") are left alone.
+
+The examples below use the `jobs` data from the mediation package. In the JOBS II study, unemployed workers were randomly assigned to a job-search skills workshop or to a control condition. Their job-search self-efficacy was measured after the workshop, and their depressive symptoms and employment six months later.
+
+```{r}
+#| label: data
+data(jobs, package = "mediation")
+d_jobs <- jobs |>
+  dplyr::mutate(
+    Condition = factor(treat, levels = 0:1, labels = c("Control", "Workshop")),
+    Employed = factor(work1, levels = c("psyump", "psyemp"), labels = c("No", "Yes"))
+  )
+```
+
+## Hypothesis tests of different kinds in one table
+
+`apa_htest()` now runs Fisher's exact tests, McNemar's tests, one-way analyses of variance (Welch's or classic), Kruskal–Wallis tests, and Friedman tests, in addition to *t*, Wilcoxon, correlation, and chi-square tests. It also formats Bayes factor tests from the [BayesFactor](https://richarddmorey.github.io/BayesFactor/) package.
+
+Results sections often report tests of several kinds at once, such as a randomization check or the main outcomes of a trial. Give `apa_htest()` a list of formulas named by test, and each test gets a row of one table, with the effect size of its kind:
+
+```{r}
+#| label: htest-mixed
+#| column: page-right
+apa_htest(
+  d_jobs,
+  list(
+    t = job_seek + depress2 ~ Condition,
+    chisq = Employed ~ Condition
+  )
+) |>
+  apa_flextable(note = TRUE, table_width = "landscape")
+```
+
+## Causal mediation
+
+Did the workshop reduce depression by raising job-search self-efficacy? `apa_parameters()` makes tables of causal mediation analyses from the [mediation](https://cran.r-project.org/package=mediation) package: the indirect effect (ACME), the direct effect (ADE), the total effect, and the proportion mediated. The note names the treatment, mediator, and outcome, says how the intervals were computed, and cites the method.
+
+```{r}
+#| label: mediation
+#| column: page-right
+fit_mediator <- lm(job_seek ~ treat + econ_hard + sex + age, data = jobs)
+fit_outcome <- lm(depress2 ~ treat + job_seek + econ_hard + sex + age, data = jobs)
+
+set.seed(1)
+fit_med <- mediation::mediate(
+  fit_mediator,
+  fit_outcome,
+  treat = "treat",
+  mediator = "job_seek",
+  sims = 1000
+)
+
+apa_parameters(fit_med) |>
+  apa_flextable(note = TRUE, table_width = "landscape")
+```
+
+The sensitivity analysis from `mediation::medsens()`, which asks how strong an unmeasured confounder of the mediator and the outcome would have to be to erase the indirect effect, has a table too. The new [Mediation](https://wjschne.github.io/apa7/articles/mediation.html) article shows both, and compares them with the same mediation model estimated in lavaan.
+
+## Bayesian regression
+
+`apa_parameters()` and `apa_performance()` work with Bayesian models fit with [rstanarm](https://mc-stan.org/rstanarm/) and [brms](https://paulbuerkner.com/brms/). Coefficients are shown as posterior medians with 95% credible intervals and the probability of direction (*pd*). The note names each coefficient's prior, the chains and iterations, and says whether the chains converged.
+
+```{r}
+#| label: bayes
+#| column: page-right
+fit_bayes <- rstanarm::stan_glm(
+  depress2 ~ treat + econ_hard + sex,
+  data = jobs,
+  seed = 1,
+  refresh = 0
+)
+
+apa_parameters(fit_bayes) |>
+  apa_flextable(note = TRUE, table_width = "landscape")
+```
+
+Mixed models show the random effects below the fixed effects, as they do for lme4 models. `apa_performance()` gives the Bayesian *R*^2^, ELPD, and LOOIC, and `apa_performance_comparison()` compares models by their ELPD.
+
+## Econometric and causal models
+
+Researchers in economics and policy studies estimate causal effects with instrumental variables and fixed effects, and report standard errors that are robust or clustered. apa7 0.4.0 makes tables of models fit with [fixest](https://lrberge.github.io/fixest/) (`feols()`, `feglm()`, and `fepois()`), [ivreg](https://zeileis.github.io/ivreg/), and [estimatr](https://declaredesign.org/r/estimatr/) (`lm_robust()`). The note names the absorbed fixed effects and their numbers of levels, the instruments, and how the standard errors were computed.
+
+In this example from the fixest package, the exports of products among European countries are regressed on the distance between the countries, with fixed effects for the exporting country, the importing country, the product, and the year. Standard errors are clustered by the exporting country.
+
+```{r}
+#| label: fixest
+#| message: false
+fit_trade <- fixest::feols(
+  log(Euros) ~ log(dist_km) | Origin + Destination + Product + Year,
+  data = fixest::trade,
+  cluster = ~Origin
+)
+
+apa_parameters(fit_trade, labels = c(dist_km = "Distance")) |>
+  apa_flextable(note = TRUE)
+```
+
+The transformed predictor is labeled as its variable, with the transform in parentheses ("Distance (log)"). For instrumental-variable models, `apa_performance()` reports the tests of the instruments (weak instruments, Wu–Hausman, and Sargan), and `apa_parameters(fit, stage = "first")` shows the first-stage regressions.
+
+## Multiple imputation and survey data
+
+Models fit to each of several imputed data sets with [mice](https://amices.org/mice/) are pooled. In this example, cholesterol is regressed on age group and body mass index (BMI) in a small sample (*N* = 25) of the NHANES survey with missing values. The coefficients are pooled with Rubin's rules, and each coefficient is tested on its own degrees of freedom. The note gives the number of imputed data sets and cites the methods.
+
+```{r}
+#| label: mice
+imp <- mice::mice(mice::nhanes2, m = 20, seed = 1, printFlag = FALSE)
+fit_mice <- with(imp, lm(chl ~ age + bmi))
+
+apa_parameters(fit_mice, labels = c(age = "Age", bmi = "BMI")) |>
+  apa_flextable(note = TRUE)
+```
+
+Survey-weighted generalized linear models, ordinal regressions, and Cox models from the [survey](https://r-survey.r-forge.r-project.org/survey/) package get design-based standard errors and tests, and the note describes the design: its strata, sampling units, weights, and finite population correction.
+
+## Cluster profiles
+
+Factor analysis groups variables; cluster analysis groups people. The new `apa_clusters()` shows each cluster's mean on each variable, with the size of each cluster in its header. Here, people are grouped by their Big Five scores in the `bfi` data from the psych package.
+
+```{r}
+#| label: clusters
+big5 <- psych::scoreItems(psych::bfi.keys, psych::bfi[1:25], min = 1, max = 6)$scores |>
+  as.data.frame() |>
+  dplyr::select(
+    Agreeableness = agree,
+    Conscientiousness = conscientious,
+    Extraversion = extraversion,
+    Neuroticism = neuroticism,
+    Openness = openness
+  )
+
+set.seed(1)
+fit_clusters <- parameters::cluster_analysis(big5, n = 3, method = "kmeans")
+
+apa_clusters(fit_clusters) |>
+  apa_flextable(note = TRUE)
+```
+
+## What else is new
+
+These models are new in `apa_parameters()` and `apa_performance()` (and, where it applies, `apa_anova()` and `apa_performance_comparison()`):
+
++----------------------------------+----------------------------------------------------------------------------+
+| Kind of model                    | Packages and functions                                                     |
++:=================================+:===========================================================================+
+| Bayesian regression              | `rstanarm::stan_glm()`, `rstanarm::stan_lmer()`, `brms::brm()`             |
++----------------------------------+----------------------------------------------------------------------------+
+| Causal mediation                 | `mediation::mediate()`, `mediation::medsens()`                             |
++----------------------------------+----------------------------------------------------------------------------+
+| Instrumental variables           | `ivreg::ivreg()`, `AER::ivreg()`, `fixest::feols()` with instruments       |
++----------------------------------+----------------------------------------------------------------------------+
+| Fixed effects                    | `fixest::feols()`, `fixest::feglm()`, `fixest::fepois()`                   |
++----------------------------------+----------------------------------------------------------------------------+
+| Robust standard errors           | `estimatr::lm_robust()`                                                    |
++----------------------------------+----------------------------------------------------------------------------+
+| Survey-weighted models           | `survey::svyglm()`, `survey::svyolr()`, `survey::svycoxph()`               |
++----------------------------------+----------------------------------------------------------------------------+
+| Multiple imputation              | `mice` analyses of `lm()` and `glm()` (`mira` and `mipo` objects)          |
++----------------------------------+----------------------------------------------------------------------------+
+| Censored (Tobit) regression      | `AER::tobit()`, `censReg::censReg()`, `VGAM::vglm()` with `VGAM::tobit()`  |
++----------------------------------+----------------------------------------------------------------------------+
+| Generalized least squares        | `nlme::gls()`                                                              |
++----------------------------------+----------------------------------------------------------------------------+
+| Mixed-model ANOVA                | `afex::mixed()`                                                            |
++----------------------------------+----------------------------------------------------------------------------+
+
+A few other changes:
+
+- Lists of multivariate regressions (`lm(cbind(y1, y2) ~ x)`) and of quantile regressions are compared with tests of the added terms.
+- `apa_slopes()` notes give Johnson–Neyman intervals for logistic, Poisson, and other models with a link function.
+- `apa_anova()` notes give the sample size, including the numbers of observations and clusters in repeated-measures and mixed models.
+- The new `apa_supported_models()` lists every class of model that each table function takes, with notes on their limits.
+
+## Upgrading from version 0.3
+
+A few changes can make existing tables look different:
+
+- Variable names are written in sentence case (e.g., "Reading comp" rather than "Reading Comp"), and names already written for display keep their case. Use `format_variable_names = FALSE` or labels to choose other names.
+- Labels stored in variables' `"label"` attributes (e.g., from haven) are used. Use `apa7_defaults(label_attributes = FALSE)` to ignore them.
+- The standardized coefficient (*&beta;*) of the constant is blank rather than .00.
+- Transformed predictors are labeled as the variable with its transform in parentheses, e.g., "Horsepower (log)".
+- `apa_collinearity(flag = )` judges factors with several levels by *GVIF*^1/*df*^, as the performance package now does.
+- Survey-weighted models get design-based tests. Before, they got the tables of `lm`, `glm`, and `coxph` models, with a warning, and their tests ignored the design.
+
+The [NEWS](https://wjschne.github.io/apa7/news/) page lists every change.
+
+## Learn more
+
+The [apa7 website](https://wjschne.github.io/apa7/) has an article for each kind of table, with many more options than I could show here. If something doesn't work the way you expect, or a table you need is missing, please [open an issue on GitHub](https://github.com/wjschne/apa7/issues) or email me at [schneider\@temple.edu](mailto:schneider@temple.edu).
