@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -96,14 +96,15 @@ div.csl-indent {
 <link href="../..//images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e411c68b73ee2972ea91c3039fd34fd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-102922367fab2bfdb05db0e0aeac32ef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -141,9 +142,7 @@ div.csl-indent {
 
 <meta property="og:title" content="W. Joel Schneider">
 <meta property="og:description" content="The apa7 package for R now makes APA-style tables for descriptive statistics, regression, ANOVA and its follow-ups, hypothesis tests, psychometrics, and structural equation models, with notes that write themselves.">
-<meta property="og:image" content="https://wjschne.github.io/posts/2026-12-01-apa7-030/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="W. Joel Schneider">
-<meta property="og:image:alt" content="">
 <meta name="citation_title" content="apa7 0.3.0: Publication-Ready Tables in APA Style">
 <meta name="citation_author" content="W. Joel Schneider">
 <meta name="citation_publication_date" content="2026-12-01">
@@ -153,71 +152,24 @@ div.csl-indent {
 <meta name="citation_fulltext_html_url" content="https://wjschne.github.io/posts/2026-12-01-apa7-030/">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="Schneirographs">
-<meta name="citation_reference" content="citation_title=Impact of prior sets given experimenters and subjects on the experimenter expectancy effect;,citation_author=Nancy E. Adler;,citation_publication_date=1973-03;,citation_cover_date=1973-03;,citation_year=1973;,citation_fulltext_html_url=https://www.jstor.org/stable/2786286?origin=crossref;,citation_issue=1;,citation_doi=10.2307/2786286;,citation_issn=00380431;,citation_volume=36;,citation_journal_title=Sociometry;">
-<meta name="citation_reference" content="citation_title=Operating characteristics of a rank correlation test for publication bias;,citation_author=Colin B. Begg;,citation_author=Madhuchhanda Mazumdar;,citation_publication_date=1994-12;,citation_cover_date=1994-12;,citation_year=1994;,citation_fulltext_html_url=https://www.jstor.org/stable/2533446?origin=crossref;,citation_issue=4;,citation_doi=10.2307/2533446;,citation_issn=0006341X;,citation_volume=50;,citation_journal_title=Biometrics;">
-<meta name="citation_reference" content="citation_title=Controlling the false discovery rate: A practical and powerful approach to multiple testing;,citation_author=Yoav Benjamini;,citation_author=Yosef Hochberg;,citation_publication_date=1995-01-01;,citation_cover_date=1995-01-01;,citation_year=1995;,citation_fulltext_html_url=https://doi.org/10.1111/j.2517-6161.1995.tb02031.x;,citation_issue=1;,citation_doi=10.1111/j.2517-6161.1995.tb02031.x;,citation_issn=1369-7412;,citation_volume=57;,citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);,citation_journal_abbrev=J. R. Stat. Soc. Ser. B Methodol.;,citation_publisher=Oxford University Press (OUP);">
-<meta name="citation_reference" content="citation_title=Introduction to meta-analysis;,citation_author=Michael Borenstein;,citation_author=Larry V. Hedges;,citation_author=Julian P. T. Higgins;,citation_author=Hannah R. Rothstein;,citation_publication_date=2009;,citation_cover_date=2009;,citation_year=2009;,citation_doi=10.1002/9780470743386;,citation_isbn=978-0-470-05724-7;">
-<meta name="citation_reference" content="citation_title=Modeling dependent effect sizes with three-level meta-analyses: A structural equation modeling approach;,citation_author=Mike W.-L. Cheung;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_issue=2;,citation_doi=10.1037/a0032968;,citation_issn=1939-1463, 1082-989X;,citation_volume=19;,citation_language=en-US;,citation_journal_title=Psychological Methods;,citation_journal_abbrev=Psychol. Methods;">
-<meta name="citation_reference" content="citation_title=Regression models and life-tables;,citation_author=D. R. Cox;,citation_publication_date=1972-01-01;,citation_cover_date=1972-01-01;,citation_year=1972;,citation_fulltext_html_url=https://academic.oup.com/jrsssb/article/34/2/187/7027194;,citation_issue=2;,citation_doi=10.1111/j.2517-6161.1972.tb00899.x;,citation_issn=1369-7412, 1467-9868;,citation_volume=34;,citation_language=en-US;,citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);,citation_journal_abbrev=J. R. Stat. Soc. Ser. B Methodol.;">
-<meta name="citation_reference" content="citation_title=Meta-analysis in clinical trials;,citation_author=Rebecca DerSimonian;,citation_author=Nan Laird;,citation_publication_date=1986-09;,citation_cover_date=1986-09;,citation_year=1986;,citation_fulltext_html_url=https://doi.org/10.1016/0197-2456(86)90046-2;,citation_issue=3;,citation_doi=10.1016/0197-2456(86)90046-2;,citation_issn=0197-2456;,citation_volume=7;,citation_journal_title=Controlled Clinical Trials;,citation_journal_abbrev=Control. Clin. Trials;,citation_publisher=Elsevier BV;">
-<meta name="citation_reference" content="citation_title=Trim and fill: A simple funnel‐plot–based method of testing and adjusting for publication bias in meta‐analysis;,citation_author=Sue Duval;,citation_author=Richard Tweedie;,citation_publication_date=2000-06;,citation_cover_date=2000-06;,citation_year=2000;,citation_fulltext_html_url=https://academic.oup.com/biometrics/article/56/2/455-463/7263515;,citation_issue=2;,citation_doi=10.1111/j.0006-341X.2000.00455.x;,citation_issn=0006-341X, 1541-0420;,citation_volume=56;,citation_language=en-US;,citation_journal_title=Biometrics;">
-<meta name="citation_reference" content="citation_title=Bias in meta-analysis detected by a simple, graphical test;,citation_author=Matthias Egger;,citation_author=George Davey Smith;,citation_author=Martin Schneider;,citation_author=Christoph Minder;,citation_publication_date=1997-09-13;,citation_cover_date=1997-09-13;,citation_year=1997;,citation_fulltext_html_url=https://www.bmj.com/lookup/doi/10.1136/bmj.315.7109.629;,citation_issue=7109;,citation_doi=10.1136/bmj.315.7109.629;,citation_issn=0959-8138, 1468-5833;,citation_volume=315;,citation_language=en-US;,citation_journal_title=BMJ;">
-<meta name="citation_reference" content="citation_title=Statistical inference for coefficient alpha;,citation_author=Leonard S. Feldt;,citation_author=David J. Woodruff;,citation_author=Fathi A. Salih;,citation_publication_date=1987-03;,citation_cover_date=1987-03;,citation_year=1987;,citation_fulltext_html_url=https://doi.org/10.1177/014662168701100107;,citation_issue=1;,citation_doi=10.1177/014662168701100107;,citation_issn=0146-6216;,citation_volume=11;,citation_journal_title=Applied Psychological Measurement;,citation_journal_abbrev=Appl. Psychol. Meas.;,citation_publisher=SAGE Publications;">
-<meta name="citation_reference" content="citation_title=Beta regression for modelling rates and proportions;,citation_author=Silvia L. P. Ferrari;,citation_author=Francisco Cribari-Neto;,citation_publication_date=2004-08;,citation_cover_date=2004-08;,citation_year=2004;,citation_fulltext_html_url=http://www.tandfonline.com/doi/abs/10.1080/0266476042000214501;,citation_issue=7;,citation_doi=10.1080/0266476042000214501;,citation_issn=0266-4763, 1360-0532;,citation_volume=31;,citation_language=en-US;,citation_journal_title=Journal of Applied Statistics;,citation_journal_abbrev=J. Appl. Stat.;">
-<meta name="citation_reference" content="citation_title=Generalized collinearity diagnostics;,citation_author=John Fox;,citation_author=Georges Monette;,citation_publication_date=1992-03;,citation_cover_date=1992-03;,citation_year=1992;,citation_fulltext_html_url=https://doi.org/10.1080/01621459.1992.10475190;,citation_issue=417;,citation_doi=10.1080/01621459.1992.10475190;,citation_issn=0162-1459;,citation_volume=87;,citation_journal_title=Journal of the American Statistical Association;,citation_journal_abbrev=J. Am. Stat. Assoc.;,citation_publisher=Informa UK Limited;">
-<meta name="citation_reference" content="citation_title=On methods in the analysis of profile data;,citation_author=Samuel W. Greenhouse;,citation_author=Seymour Geisser;,citation_publication_date=1959-06;,citation_cover_date=1959-06;,citation_year=1959;,citation_fulltext_html_url=https://doi.org/10.1007/bf02289823;,citation_issue=2;,citation_doi=10.1007/BF02289823;,citation_issn=0033-3123;,citation_volume=24;,citation_journal_title=Psychometrika;,citation_publisher=Cambridge University Press (CUP);">
-<meta name="citation_reference" content="citation_title=The R package geepack for generalized estimating equations;,citation_author=Ulrich Halekoh;,citation_author=Søren Højsgaard;,citation_author=Jun Yan;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_issue=2;,citation_doi=10.18637/jss.v015.i02;,citation_issn=1548-7660;,citation_volume=15;,citation_language=en-US;,citation_journal_title=Journal of Statistical Software;,citation_journal_abbrev=J. Stat. Softw.;">
-<meta name="citation_reference" content="citation_title=Evaluating the yield of medical tests;,citation_author=Frank E. Harrell;,citation_author=Robert M. Califf;,citation_author=David B. Pryor;,citation_author=Kerry L. Lee;,citation_author=Robert A. Rosati;,citation_publication_date=1982-05-14;,citation_cover_date=1982-05-14;,citation_year=1982;,citation_fulltext_html_url=http://jama.jamanetwork.com/article.aspx?doi=10.1001/jama.1982.03320430047030;,citation_issue=18;,citation_doi=10.1001/jama.1982.03320430047030;,citation_issn=0098-7484;,citation_volume=247;,citation_language=en-US;,citation_journal_title=JAMA: The Journal of the American Medical Association;,citation_journal_abbrev=JAMA J. Am. Med. Assoc.;">
-<meta name="citation_reference" content="citation_title=Hierarchical spline models for conditional quantiles and the demand for electricity;,citation_author=Wallace Hendricks;,citation_author=Roger Koenker;,citation_publication_date=1992-03;,citation_cover_date=1992-03;,citation_year=1992;,citation_fulltext_html_url=http://www.tandfonline.com/doi/abs/10.1080/01621459.1992.10475175;,citation_issue=417;,citation_doi=10.1080/01621459.1992.10475175;,citation_issn=0162-1459, 1537-274X;,citation_volume=87;,citation_language=en-US;,citation_journal_title=Journal of the American Statistical Association;,citation_journal_abbrev=J. Am. Stat. Assoc.;">
-<meta name="citation_reference" content="citation_title=A simple sequentially rejective multiple test procedure;,citation_author=Sture Holm;,citation_publication_date=1979;,citation_cover_date=1979;,citation_year=1979;,citation_fulltext_html_url=https://www.jstor.org/stable/4615733;,citation_issue=2;,citation_issn=0303-6898;,citation_volume=6;,citation_journal_title=Scandinavian Journal of Statistics;,citation_journal_abbrev=Scand. J. Stat.;,citation_publisher=[Board of the Foundation of the Scandinavian Journal of Statistics, Wiley];">
-<meta name="citation_reference" content="citation_title=Robust estimation of a location parameter;,citation_author=Peter J. Huber;,citation_publication_date=1964-03;,citation_cover_date=1964-03;,citation_year=1964;,citation_issue=1;,citation_doi=10.1214/aoms/1177703732;,citation_issn=0003-4851;,citation_volume=35;,citation_language=en-US;,citation_journal_title=The Annals of Mathematical Statistics;,citation_journal_abbrev=Ann. Math. Stat.;">
-<meta name="citation_reference" content="citation_title=Estimation of the Box correction for degrees of freedom from sample data in randomized block and split-plot designs;,citation_author=Huynh Huynh;,citation_author=Leonard S. Feldt;,citation_publication_date=1976-03;,citation_cover_date=1976-03;,citation_year=1976;,citation_fulltext_html_url=https://doi.org/10.3102/10769986001001069;,citation_issue=1;,citation_doi=10.3102/10769986001001069;,citation_issn=0362-9791;,citation_volume=1;,citation_journal_title=Journal of Educational Statistics;,citation_journal_abbrev=J. Educ. Stat.;,citation_publisher=American Educational Research Association (AERA);">
-<meta name="citation_reference" content="citation_title=A general approach to causal mediation analysis;,citation_author=Kosuke Imai;,citation_author=Luke Keele;,citation_author=Dustin Tingley;,citation_publication_date=2010;,citation_cover_date=2010;,citation_year=2010;,citation_issue=4;,citation_doi=10.1037/a0020761;,citation_issn=1939-1463, 1082-989X;,citation_volume=15;,citation_language=en-US;,citation_journal_title=Psychological Methods;,citation_journal_abbrev=Psychol. Methods;">
-<meta name="citation_reference" content="citation_title=Tests of certain linear hypotheses and their application to some educational problems;,citation_author=P. O. Johnson;,citation_author=J. Neyman;,citation_publication_date=1936;,citation_cover_date=1936;,citation_year=1936;,citation_volume=1;,citation_journal_title=Statistical Research Memoirs;,citation_journal_abbrev=Stat. Res. Mem.;">
-<meta name="citation_reference" content="citation_title=Small sample inference for fixed effects from restricted maximum likelihood;,citation_author=Michael G. Kenward;,citation_author=James H. Roger;,citation_publication_date=1997-09;,citation_cover_date=1997-09;,citation_year=1997;,citation_fulltext_html_url=https://doi.org/10.2307/2533558;,citation_issue=3;,citation_doi=10.2307/2533558;,citation_issn=0006-341X;,citation_volume=53;,citation_journal_title=Biometrics;,citation_publisher=JSTOR;">
-<meta name="citation_reference" content="citation_title=Improved tests for a random effects meta‐regression with a single covariate;,citation_author=Guido Knapp;,citation_author=Joachim Hartung;,citation_publication_date=2003-08-19;,citation_cover_date=2003-08-19;,citation_year=2003;,citation_fulltext_html_url=https://doi.org/10.1002/sim.1482;,citation_issue=17;,citation_doi=10.1002/sim.1482;,citation_issn=0277-6715;,citation_volume=22;,citation_journal_title=Statistics in Medicine;,citation_journal_abbrev=Stat. Med.;,citation_publisher=Wiley;">
-<meta name="citation_reference" content="citation_title=Goodness of fit and related inference processes for quantile regression;,citation_author=Roger Koenker;,citation_author=José A. F. Machado;,citation_publication_date=1999-12;,citation_cover_date=1999-12;,citation_year=1999;,citation_fulltext_html_url=http://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10473882;,citation_issue=448;,citation_doi=10.1080/01621459.1999.10473882;,citation_issn=0162-1459, 1537-274X;,citation_volume=94;,citation_language=en-US;,citation_journal_title=Journal of the American Statistical Association;,citation_journal_abbrev=J. Am. Stat. Assoc.;">
-<meta name="citation_reference" content="citation_title=Regression quantiles;,citation_author=Roger Koenker;,citation_author=Gilbert Bassett;,citation_publication_date=1978-01;,citation_cover_date=1978-01;,citation_year=1978;,citation_fulltext_html_url=https://www.jstor.org/stable/1913643?origin=crossref;,citation_issue=1;,citation_doi=10.2307/1913643;,citation_issn=00129682;,citation_volume=46;,citation_journal_title=Econometrica;">
-<meta name="citation_reference" content="citation_title=Extension of multiple range tests to group means with unequal numbers of replications;,citation_author=Clyde Young Kramer;,citation_publication_date=1956-09;,citation_cover_date=1956-09;,citation_year=1956;,citation_fulltext_html_url=https://doi.org/10.2307/3001469;,citation_issue=3;,citation_doi=10.2307/3001469;,citation_issn=0006-341X;,citation_volume=12;,citation_journal_title=Biometrics;">
-<meta name="citation_reference" content="citation_title=Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs;,citation_author=Daniël Lakens;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_fulltext_html_url=https://doi.org/10.3389/fpsyg.2013.00863;,citation_doi=10.3389/fpsyg.2013.00863;,citation_issn=1664-1078;,citation_volume=4;,citation_journal_title=Frontiers in Psychology;,citation_journal_abbrev=Front. Psychol.;,citation_publisher=Frontiers Media SA;">
-<meta name="citation_reference" content="citation_title=Longitudinal data analysis using generalized linear models;,citation_author=Kung-Yee Liang;,citation_author=Scott L. Zeger;,citation_publication_date=1986;,citation_cover_date=1986;,citation_year=1986;,citation_fulltext_html_url=https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/73.1.13;,citation_issue=1;,citation_doi=10.1093/biomet/73.1.13;,citation_issn=0006-3444, 1464-3510;,citation_volume=73;,citation_language=en-US;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=Test theory: A unified treatment;,citation_author=Roderick P. McDonald;,citation_publication_date=1999;,citation_cover_date=1999;,citation_year=1999;,citation_doi=10.4324/9781410601087;,citation_isbn=978-0-8058-3075-0;">
-<meta name="citation_reference" content="citation_title=Conditional logit analysis of qualitative choice behavior;,citation_author=Daniel McFadden;,citation_editor=Paul Zarembka;,citation_publication_date=1974;,citation_cover_date=1974;,citation_year=1974;,citation_inbook_title=Frontiers in Econometrics;">
-<meta name="citation_reference" content="citation_title=A note on a general definition of the coefficient of determination;,citation_author=N. J. D. Nagelkerke;,citation_publication_date=1991;,citation_cover_date=1991;,citation_year=1991;,citation_fulltext_html_url=https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/78.3.691;,citation_issue=3;,citation_doi=10.1093/biomet/78.3.691;,citation_issn=0006-3444, 1464-3510;,citation_volume=78;,citation_language=en-US;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=A general and simple method for obtaining &amp;amp;amp;lt;i&amp;gt;R&amp;lt;/i&amp;gt;<sup>2</sup> from generalized linear mixed‐effects models;,citation_author=Shinichi Nakagawa;,citation_author=Holger Schielzeth;,citation_publication_date=2013-02;,citation_cover_date=2013-02;,citation_year=2013;,citation_fulltext_html_url=https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210x.2012.00261.x;,citation_issue=2;,citation_doi=10.1111/j.2041-210x.2012.00261.x;,citation_issn=2041-210X, 2041-210X;,citation_volume=4;,citation_language=en-US;,citation_journal_title=Methods in Ecology and Evolution;,citation_journal_abbrev=Methods Ecol. Evol.;">
-<meta name="citation_reference" content="citation_title=Generalized eta and omega squared statistics: Measures of effect size for some common research designs;,citation_author=Stephen Olejnik;,citation_author=James Algina;,citation_publication_date=2003;,citation_cover_date=2003;,citation_year=2003;,citation_fulltext_html_url=https://doi.org/10.1037/1082-989x.8.4.434;,citation_issue=4;,citation_doi=10.1037/1082-989X.8.4.434;,citation_issn=1939-1463;,citation_volume=8;,citation_journal_title=Psychological Methods;,citation_journal_abbrev=Psychol. Methods;,citation_publisher=American Psychological Association (APA);">
-<meta name="citation_reference" content="citation_title=Akaike’s information criterion in generalized estimating equations;,citation_author=Wei Pan;,citation_publication_date=2001-03;,citation_cover_date=2001-03;,citation_year=2001;,citation_fulltext_html_url=https://academic.oup.com/biometrics/article/57/1/120-125/7276045;,citation_issue=1;,citation_doi=10.1111/j.0006-341X.2001.00120.x;,citation_issn=0006-341X, 1541-0420;,citation_volume=57;,citation_language=en-US;,citation_journal_title=Biometrics;">
-<meta name="citation_reference" content="citation_title=Some new test criteria in multivariate analysis;,citation_author=K. C. S. Pillai;,citation_publication_date=1955-03;,citation_cover_date=1955-03;,citation_year=1955;,citation_issue=1;,citation_doi=10.1214/aoms/1177728599;,citation_issn=0003-4851;,citation_volume=26;,citation_language=en-US;,citation_journal_title=The Annals of Mathematical Statistics;,citation_journal_abbrev=Ann. Math. Stat.;">
-<meta name="citation_reference" content="citation_title=A robust coefficient of determination for regression;,citation_author=Olivier Renaud;,citation_author=Maria-Pia Victoria-Feser;,citation_publication_date=2010-07;,citation_cover_date=2010-07;,citation_year=2010;,citation_fulltext_html_url=https://linkinghub.elsevier.com/retrieve/pii/S0378375810000194;,citation_issue=7;,citation_doi=10.1016/j.jspi.2010.01.008;,citation_issn=03783758;,citation_volume=140;,citation_language=en-US;,citation_journal_title=Journal of Statistical Planning and Inference;,citation_journal_abbrev=J. Stat. Plan. Inference;">
-<meta name="citation_reference" content="citation_title=Money, work, and crime: Experimental evidence;,citation_author=Peter H. Rossi;,citation_author=Richard A. Berk;,citation_author=Kenneth J. Lenihan;,citation_publication_date=1980;,citation_cover_date=1980;,citation_year=1980;,citation_doi=10.1016/C2013-0-11412-2;,citation_isbn=978-0-12-598240-5;,citation_series_title=Quantitative studies in social relations;">
-<meta name="citation_reference" content="citation_title=Corrections to test statistics and standard errors in covariance structure analysis;,citation_author=Albert Satorra;,citation_author=Peter M. Bentler;,citation_editor=Alexander Eye;,citation_editor=Clifford C. Clogg;,citation_publication_date=1994;,citation_cover_date=1994;,citation_year=1994;,citation_isbn=978-0-8039-5330-7 978-0-8039-5331-4;,citation_inbook_title=Latent variables analysis: Applications for developmental research;">
-<meta name="citation_reference" content="citation_title=Ensuring positiveness of the scaled difference chi-square test statistic;,citation_author=Albert Satorra;,citation_author=Peter M. Bentler;,citation_publication_date=2010-06;,citation_cover_date=2010-06;,citation_year=2010;,citation_fulltext_html_url=https://www.cambridge.org/core/product/identifier/S0033312300020998/type/journal_article;,citation_issue=2;,citation_doi=10.1007/s11336-009-9135-y;,citation_issn=0033-3123, 1860-0980;,citation_volume=75;,citation_language=en-US;,citation_journal_title=Psychometrika;">
-<meta name="citation_reference" content="citation_title=Scaled and adjusted restricted tests in multi-sample analysis of moment structures;,citation_author=Albert Satorra;,citation_editor=R. D. H. Heijmans;,citation_editor=D. S. G. Pollock;,citation_editor=Albert Satorra;,citation_publication_date=2000;,citation_cover_date=2000;,citation_year=2000;,citation_doi=10.1007/978-1-4615-4603-0_17;,citation_isbn=978-1-4613-7080-2 978-1-4615-4603-0;,citation_volume=36;,citation_inbook_title=Innovations in multivariate statistical analysis;,citation_series_title=Advanced Studies in Theoretical and Applied Econometrics;">
-<meta name="citation_reference" content="citation_title=A scaled difference chi-square test statistic for moment structure analysis;,citation_author=Albert Satorra;,citation_author=Peter M. Bentler;,citation_publication_date=2001-12;,citation_cover_date=2001-12;,citation_year=2001;,citation_fulltext_html_url=https://www.cambridge.org/core/product/identifier/S0033312300025308/type/journal_article;,citation_issue=4;,citation_doi=10.1007/BF02296192;,citation_issn=0033-3123, 1860-0980;,citation_volume=66;,citation_language=en-US;,citation_journal_title=Psychometrika;">
-<meta name="citation_reference" content="citation_title=An approximate distribution of estimates of variance components;,citation_author=F. E. Satterthwaite;,citation_publication_date=1946-12;,citation_cover_date=1946-12;,citation_year=1946;,citation_fulltext_html_url=https://doi.org/10.2307/3002019;,citation_issue=6;,citation_doi=10.2307/3002019;,citation_issn=0099-4987;,citation_volume=2;,citation_journal_title=Biometrics Bulletin;,citation_journal_abbrev=Biom. Bull.;,citation_publisher=JSTOR;">
-<meta name="citation_reference" content="citation_title=A better lemon squeezer? Maximum-likelihood regression with beta-distributed dependent variables;,citation_author=Michael Smithson;,citation_author=Jay Verkuilen;,citation_publication_date=2006-03;,citation_cover_date=2006-03;,citation_year=2006;,citation_issue=1;,citation_doi=10.1037/1082-989X.11.1.54;,citation_issn=1939-1463, 1082-989X;,citation_volume=11;,citation_language=en-US;,citation_journal_title=Psychological Methods;,citation_journal_abbrev=Psychol. Methods;">
-<meta name="citation_reference" content="citation_title=Mediation: R Package for Causal Mediation Analysis;,citation_author=Dustin Tingley;,citation_author=Teppei Yamamoto;,citation_author=Kentaro Hirose;,citation_author=Luke Keele;,citation_author=Kosuke Imai;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.18637/jss.v059.i05;,citation_issue=5;,citation_doi=10.18637/jss.v059.i05;,citation_issn=1548-7660;,citation_volume=59;,citation_journal_title=Journal of Statistical Software;,citation_journal_abbrev=J. Stat. Softw.;,citation_publisher=Foundation for Open Access Statistic;">
-<meta name="citation_reference" content="citation_title=Coefficients of determination in logistic regression models—A new proposal: The coefficient of discrimination;,citation_author=Tue Tjur;,citation_publication_date=2009-11;,citation_cover_date=2009-11;,citation_year=2009;,citation_fulltext_html_url=http://www.tandfonline.com/doi/abs/10.1198/tast.2009.08210;,citation_issue=4;,citation_doi=10.1198/tast.2009.08210;,citation_issn=0003-1305, 1537-2731;,citation_volume=63;,citation_language=en-US;,citation_journal_title=The American Statistician;,citation_journal_abbrev=Am. Stat.;">
-<meta name="citation_reference" content="citation_title=The problem of multiple comparisons;,citation_author=John W. Tukey;,citation_editor=Henry I. Braun;,citation_publication_date=1994;,citation_cover_date=1994;,citation_year=1994;,citation_isbn=978-0-412-05121-0;,citation_inbook_title=The collected works of John W. Tukey: Vol. VIII. Multiple comparisons, 1948–1983;">
-<meta name="citation_reference" content="citation_title=The accelerated failure time model: A useful alternative to the cox regression model in survival analysis;,citation_author=L. J. Wei;,citation_publication_date=1992-01;,citation_cover_date=1992-01;,citation_year=1992;,citation_fulltext_html_url=https://onlinelibrary.wiley.com/doi/10.1002/sim.4780111409;,citation_issue=14–15;,citation_doi=10.1002/sim.4780111409;,citation_issn=0277-6715, 1097-0258;,citation_volume=11;,citation_language=en-US;,citation_journal_title=Statistics in Medicine;,citation_journal_abbrev=Stat. Med.;">
-<meta name="citation_reference" content="citation_title=Certain generalizations in the analysis of variance;,citation_author=S. S. Wilks;,citation_publication_date=1932;,citation_cover_date=1932;,citation_year=1932;,citation_fulltext_html_url=https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/24.3-4.471;,citation_issue=3–4;,citation_doi=10.1093/biomet/24.3-4.471;,citation_issn=0006-3444, 1464-3510;,citation_volume=24;,citation_language=en-US;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=High breakdown-point and high efficiency robust estimates for regression;,citation_author=Victor J. Yohai;,citation_publication_date=1987-06-01;,citation_cover_date=1987-06-01;,citation_year=1987;,citation_fulltext_html_url=https://projecteuclid.org/journals/annals-of-statistics/volume-15/issue-2/High-Breakdown-Point-and-High-Efficiency-Robust-Estimates-for-Regression/10.1214/aos/1176350366.full;,citation_issue=2;,citation_doi=10.1214/aos/1176350366;,citation_issn=0090-5364, 2168-8966;,citation_volume=15;,citation_journal_title=The Annals of Statistics;,citation_journal_abbrev=Ann. Stat.;">
-<meta name="citation_reference" content="citation_title=Three likelihood-based methods for mean and covariance structure analysis with nonnormal missing data;,citation_author=Ke-Hai Yuan;,citation_author=Peter M. Bentler;,citation_publication_date=2000-08;,citation_cover_date=2000-08;,citation_year=2000;,citation_fulltext_html_url=https://journals.sagepub.com/doi/10.1111/0081-1750.00078;,citation_issue=1;,citation_doi=10.1111/0081-1750.00078;,citation_issn=0081-1750, 1467-9531;,citation_volume=30;,citation_language=en-US;,citation_journal_title=Sociological Methodology;,citation_journal_abbrev=Sociol. Methodol.;">
+<meta name="citation_reference" content="citation_title=Statistical inference for coefficient alpha; citation_author=Leonard S. Feldt; citation_author=David J. Woodruff; citation_author=Fathi A. Salih; citation_publication_date=1987-03; citation_cover_date=1987-03; citation_year=1987; citation_fulltext_html_url=https://doi.org/10.1177/014662168701100107; citation_issue=1; citation_doi=10.1177/014662168701100107; citation_issn=0146-6216; citation_volume=11; citation_firstpage=93; citation_lastpage=103; citation_journal_title=Applied Psychological Measurement; citation_journal_abbrev=Appl. Psychol. Meas.; citation_publisher=SAGE Publications;">
+<meta name="citation_reference" content="citation_title=A simple sequentially rejective multiple test procedure; citation_author=Sture Holm; citation_publication_date=1979; citation_cover_date=1979; citation_year=1979; citation_fulltext_html_url=https://www.jstor.org/stable/4615733; citation_issue=2; citation_issn=0303-6898; citation_volume=6; citation_firstpage=65; citation_lastpage=70; citation_journal_title=Scandinavian Journal of Statistics; citation_journal_abbrev=Scand. J. Stat.; citation_publisher=[Board of the Foundation of the Scandinavian Journal of Statistics, Wiley];">
+<meta name="citation_reference" content="citation_title=Tests of certain linear hypotheses and their application to some educational problems; citation_author=P. O. Johnson; citation_author=J. Neyman; citation_publication_date=1936; citation_cover_date=1936; citation_year=1936; citation_volume=1; citation_firstpage=57; citation_lastpage=93; citation_journal_title=Statistical Research Memoirs; citation_journal_abbrev=Stat. Res. Mem.;">
+<meta name="citation_reference" content="citation_title=Test theory: A unified treatment; citation_author=Roderick P. McDonald; citation_publication_date=1999; citation_cover_date=1999; citation_year=1999; citation_doi=10.4324/9781410601087; citation_isbn=978-0-8058-3075-0;">
 </head>
 
-<body class="floating nav-fixed quarto-light">
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">W. Joel Schneider</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -271,6 +223,7 @@ div.csl-indent {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -324,8 +277,8 @@ div.csl-indent {
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Sections</h2>
    
   <ul>
@@ -349,7 +302,7 @@ div.csl-indent {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -679,14 +632,14 @@ Johnson, P. O., &amp; Neyman, J. (1936). Tests of certain linear hypotheses and 
 <div id="ref-mcdonaldTestTheoryUnified1999" class="csl-entry" role="listitem">
 McDonald, R. P. (1999). <em>Test theory: <span>A</span> unified treatment</em>. Lawrence Erlbaum. <a href="https://doi.org/10.4324/9781410601087">https://doi.org/10.4324/9781410601087</a>
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@misc{schneider2026,
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{schneider2026,
   author = {Schneider, W. Joel},
   title = {Apa7 0.3.0: {Publication-Ready} {Tables} in {APA} {Style}},
   date = {2026-12-01},
   url = {https://wjschne.github.io/posts/2026-12-01-apa7-030/},
   langid = {en}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-schneider2026" class="csl-entry quarto-appendix-citeas" role="listitem">
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-schneider2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Schneider, W. J. (2026, December 1). apa7 0.3.0: Publication-Ready
 Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io/posts/2026-12-01-apa7-030/">https://wjschne.github.io/posts/2026-12-01-apa7-030/</a>
 </div></div></section></div></main> <!-- /main -->
@@ -768,7 +721,8 @@ Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -777,8 +731,69 @@ Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -792,6 +807,7 @@ Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -954,44 +970,54 @@ Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1089,6 +1115,9 @@ Tables in APA Style. <em>Schneirographs</em>. <a href="https://wjschne.github.io
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
