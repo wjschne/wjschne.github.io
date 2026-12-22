@@ -9,7 +9,7 @@
 <link>https://wjschne.github.io/blog.html</link>
 <atom:link href="https://wjschne.github.io/blog.xml" rel="self" type="application/rss+xml"/>
 <description>A blog about data analysis and visualization using R, by W. Joel Schneider.</description>
-<generator>quarto-1.11.9</generator>
+<generator>quarto-1.11.10</generator>
 <lastBuildDate>Mon, 21 Dec 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>apa7 0.4.0: Bayesian, Causal, and Survey Models, and Labels Set Once</title>
@@ -890,7 +890,18 @@ font-style: inherit;">c</span>(.from<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">@</span>color, .to<span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">@</span>color))</span></code></pre></div></div>
+font-style: inherit;">@</span>color)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> </span>
+<span id="cb3-29">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">restyle</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"covariance labels"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray40"</span>)</span></code></pre></div></div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-restyle" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -937,12 +948,22 @@ background-color: null;
 font-style: inherit;">data =</span> lavaan<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span>HolzingerSwineford1939)</span>
-<span id="cb4-7"><span class="fu" style="color: #4758AB;
+<span id="cb4-7"></span>
+<span id="cb4-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> </span>
+<span id="cb4-9"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ob_path_diagram</span>(fit_sem) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span id="cb4-8">  <span class="fu" style="color: #4758AB;
+<span id="cb4-10">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">arrange_indicators</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -959,27 +980,16 @@ background-color: null;
 font-style: inherit;">"left"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>),</span>
-<span id="cb4-9">                     <span class="at" style="color: #657422;
+<span id="cb4-11">                     <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">layer_sep =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb4-10">  (\(dg) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> dg)()</span></code></pre></div></div>
+font-style: inherit;">3</span>) </span></code></pre></div></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-arrange" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<div id="fig-arrange" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="864">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-arrange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-arrange-1.png" id="fig-arrange" class="img-fluid figure-img" width="768">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-arrange-1.png" id="fig-arrange" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-arrange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3
@@ -1010,21 +1020,30 @@ font-style: inherit;">eta_1 ~ .5*xi_1</span></span>
 <span id="cb5-5"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"</span></span>
-<span id="cb5-6"><span class="fu" style="color: #4758AB;
+<span id="cb5-6"></span>
+<span id="cb5-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-8">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ob_path_diagram</span>(</span>
-<span id="cb5-7">  model_greek,</span>
-<span id="cb5-8">  <span class="at" style="color: #657422;
+<span id="cb5-9">    model_greek,</span>
+<span id="cb5-10">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">labels =</span> \(x) <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">replace_subscript_text</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">replace_greek_text</span>(x))</span>
-<span id="cb5-9">) <span class="sc" style="color: #5E5E5E;
+font-style: inherit;">replace_greek_text</span>(x))) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span id="cb5-10">  <span class="fu" style="color: #4758AB;
+<span id="cb5-11">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">arrange_indicators</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1032,7 +1051,8 @@ font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"xi_1"</span>, <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"eta_1"</span>), <span class="at" style="color: #657422;
+font-style: inherit;">"eta_1"</span>),</span>
+<span id="cb5-12">                     <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">where =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1041,27 +1061,16 @@ background-color: null;
 font-style: inherit;">"left"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>),</span>
-<span id="cb5-11">                     <span class="at" style="color: #657422;
+<span id="cb5-13">                     <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">layer_sep =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb5-12">  (\(dg) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> dg)()</span></code></pre></div></div>
+font-style: inherit;">3</span>) </span></code></pre></div></div>
 <div class="cell-output-display page-columns page-full">
-<div id="fig-greek" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<div id="fig-greek" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="864">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-greek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-greek-1.png" id="fig-greek" class="img-fluid figure-img" width="768">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-greek-1.png" id="fig-greek" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-greek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4
