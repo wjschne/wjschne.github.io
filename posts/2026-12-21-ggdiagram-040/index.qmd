@@ -1,0 +1,299 @@
+---
+title: "ggdiagram 0.4.0: Path Diagrams from lavaan Models, Shading, and New Shapes"
+description: "Version 0.4.0 of the ggdiagram package for R draws lavaan models as path diagrams made of ordinary ggdiagram objects that can be restyled and rearranged, and adds stars, braces, function curves, grids, shading, patterns, shadows, reflections, and elbow connectors."
+date: "2026-12-21"
+categories: ["R", "ggplot2", "ggdiagram"]
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggdiagram)
+# Temple University colors
+cherry <- "#A41E35"
+gold <- "#AD7422"
+skies <- "#DEEFEC"
+nook <- "#FFF2E8"
+blue <- "#2B748E"
+```
+
+[ggdiagram](https://wjschne.github.io/ggdiagram/) makes diagrams in ggplot2 from objects (points, circles, rectangles, arrows, labels) whose positions can be computed from one another, in the spirit of TikZ. Version 0.4.0 is the largest release since the [first announcement](../announcing-ggdiagram/). Its main new feature draws lavaan models as path diagrams, and it adds new shapes, shading, patterns, shadows, geometric transformations, and better connectors. Install it from CRAN:
+
+```{r}
+#| eval: false
+install.packages("ggdiagram")
+```
+
+## Path diagrams from lavaan models
+
+`ob_path_diagram()` takes a fitted lavaan model (or model syntax, or a parameter table) and lays out its variables, paths, variances, and covariances, with the estimates as labels:
+
+```{r}
+#| label: fig-cfa
+#| fig-width: 8
+#| fig-height: 4.5
+model <- "
+Visual  =~ x1 + x2 + x3
+Textual =~ x4 + x5 + x6
+Speed   =~ x7 + x8 + x9
+"
+fit <- lavaan::cfa(model, data = lavaan::HolzingerSwineford1939)
+dg <- ob_path_diagram(fit)
+ggdiagram(font_size = 14) + dg
+```
+
+Other packages draw path diagrams too. What sets this one apart is that the diagram is made of ordinary ggdiagram objects: `dg@latent` is a set of circles, `dg@observed` a set of rounded squares, and `dg@paths` a set of arrows. Each one can be read, changed, or used as a point of reference for anything else you want to add.
+
+### Restyling parts of the diagram
+
+`restyle()` changes chosen parts of a diagram and rebuilds whatever depends on them. Parts can be chosen by name (`"visual"`), by id (`"visual =~ x1"`), with keywords (`"latent"`, `"loadings"`, `"covariances"`, `"loading labels"`), with tidyselect helpers (`starts_with("x")`), or with selectors that know the structure of the model, such as `indicators_of("visual")` and `loadings_of("speed")`.
+
+`restyle_each()` restyles once for each item in a list, with `.x` for the item and `.y` for its name. Here each factor, its loadings, and their labels take the factor's color, the indicators take a light fill, and each covariance fades from one factor's color to the other's:
+
+```{r}
+#| label: fig-restyle
+#| fig-width: 8
+#| fig-height: 4.5
+factor_colors <- c(
+  Visual = cherry, 
+  Textual = gold, 
+  Speed = blue)
+
+ggdiagram(font_size = 14) +
+  dg |>
+  restyle_each(
+    factor_colors,
+    c(
+      .y,
+      labels_of(.y),
+      loadings_of(.y),
+      variances_of(.y),
+      labels_of(variances_of(.y)),
+      labels_of(loadings_of(.y)),
+      indicators_of(.y),
+      labels_of(indicators_of(.y)),
+      variances_of(indicators_of(.y)),
+      labels_of(variances_of(indicators_of(.y)))
+    ),
+    color = .x
+  ) |>
+  restyle_each(
+    c("latent", "observed"), 
+    fill = class_color(.x@color)@lighten(.8)) |> 
+  restyle("latent labels", fontface = "bold") |>
+  restyle_each("covariances", gradient = c(.from@color, .to@color))
+```
+
+### Moving variables
+
+The automatic layout is a starting point. `place()` moves variables next to other variables (or any shape), and takes everything attached to them along: paths, variances, covariances, and error nodes. `arrange_indicators()` puts each factor's indicators in a row or column on one side of it. Here a structural model gets its predictor's indicators on the left and its outcome's on the right:
+
+```{r}
+#| label: fig-arrange
+#| fig-width: 8
+#| fig-height: 4
+model_sem <- "
+Visual  =~ x1 + x2 + x3
+Textual =~ x4 + x5 + x6
+Textual ~ Visual
+"
+fit_sem <- lavaan::sem(model_sem, data = lavaan::HolzingerSwineford1939)
+ob_path_diagram(fit_sem) |>
+  arrange_indicators(c("Visual", "Textual"), where = c("left", "right"),
+                     layer_sep = 3) |>
+  (\(dg) ggdiagram(font_size = 14) + dg)()
+```
+
+### Labels with Greek letters and subscripts
+
+Variable names in syntax are written for code. The `labels` argument takes a function that turns them into labels for readers, and two new helpers do the usual work: `replace_greek_text()` turns names of Greek letters into the letters, and `replace_subscript_text()` turns text after an underscore into subscripts. Diagrams can also be drawn from syntax alone, here with standardized coefficients written into the model:
+
+```{r}
+#| label: fig-greek
+#| fig-width: 8
+#| fig-height: 4
+model_greek <- "
+xi_1  =~ .8*x_1 + .7*x_2 + .6*x_3
+eta_1 =~ .7*y_1 + .8*y_2 + .7*y_3
+eta_1 ~ .5*xi_1
+"
+ob_path_diagram(
+  model_greek,
+  labels = \(x) replace_subscript_text(replace_greek_text(x))
+) |>
+  arrange_indicators(c("xi_1", "eta_1"), where = c("left", "right"),
+                     layer_sep = 3) |>
+  (\(dg) ggdiagram(font_size = 14) + dg)()
+```
+
+The [lavaan diagrams article](https://wjschne.github.io/ggdiagram/articles/lavaan-diagrams.html) shows much more: growth models with intercepts, aligned loading labels, omitting parts, error nodes in place of residual variances, and the current limits of the layout.
+
+## New shapes
+
+`ob_star()` draws stars with any number of points, `ob_brace()` draws curly braces between two points, and `ob_function()` draws the curve of a function as an object, with methods to find points on it, its tangents, and the area under it:
+
+```{r}
+#| label: fig-shapes
+#| fig-width: 8
+#| fig-height: 3
+stars <- ob_star(
+  center = ob_point(c(0, 2.5, 5), 2.6),
+  n = c(5, 6, 8),
+  inner_radius = c(0.382, 0.5, 0.7),
+  fill = gold,
+  color = NA
+)
+
+items <- ob_rectangle(
+  center = ob_point(0:2 * 1.5 - 0.5, 0),
+  width = 1,
+  height = 0.5,
+  label = paste0("X", 1:3)
+)
+brace <- ob_brace(items[3]@southeast, items[1]@southwest,
+                  offset = 0.1, label = "Indicators")
+
+mu <- 50
+sigma <- 10
+nd <- ob_function(
+  \(x) dnorm(x, mean = mu, sd = sigma),
+  xlim = mu + c(-3, 3) * sigma,
+  x_scale = 0.07,
+  height = 2,
+  origin = ob_point(5.5, -0.5),
+  color = cherry,
+  linewidth = 1
+)
+
+ggdiagram(font_size = 14) +
+  stars +
+  items +
+  brace +
+  nd@area(from = mu + sigma, fill = cherry, alpha = 0.3) +
+  nd
+```
+
+`ob_array()` now makes grids, with each cell picked out by row and column:
+
+```{r}
+#| label: fig-grid
+#| fig-width: 6
+#| fig-height: 3
+g <- ob_array(ob_circle(radius = 0.5, fill = skies), k = c(2, 3), sep = 0.5)
+ggdiagram(font_size = 14) +
+  g +
+  connect(g[1, 1], g[2, 3], color = cherry) +
+  connect(g[2, 1], g[1, 3], color = gold)
+```
+
+## Shading, patterns, and shadows
+
+Circles, ellipses, rectangles, polygons, stars, and the other filled shapes take three new style properties: `shade` for linear, radial, and ball gradients, `pattern` for lines, crosshatching, and dots over the fill, and `shadow` for drop shadows.
+
+```{r}
+#| label: fig-shade
+#| fig-width: 8
+#| fig-height: 2.5
+ggdiagram() +
+  ob_rectangle(width = 2, height = 2,
+               shade = shade_linear(c("white", cherry), angle = 90)) +
+  ob_circle(ob_point(2.5, 0),
+            shade = shade_radial(c("white", gold), center = c(0.35, 0.65))) +
+  ob_circle(ob_point(5, 0), shade = shade_ball("#2B748E")) +
+  ob_rectangle(ob_point(7.5, 0), width = 2, height = 2, fill = nook,
+               pattern = pattern_crosshatch(spacing = 3, color = gold)) +
+  ob_ngon(ob_point(10, 0), n = 6, fill = "white",
+          pattern = pattern_dots(color = cherry)) +
+  ob_rectangle(ob_point(12.5, 0), width = 2, height = 1.4, fill = "white",
+               shadow = shadow_drop())
+```
+
+## Reflecting, stretching, and slanting
+
+`reflect()` mirrors an object across a line or through a point (by default, across the y-axis), `stretch()` scales it by different amounts in x and y, `slant()` shears it, and `transform_shape()` applies any 2-by-2 matrix. Each returns an object of the same kind:
+
+```{r}
+#| label: fig-transform
+#| fig-width: 8
+#| fig-height: 3
+p <- ob_polygon(ob_point(c(1, 3, 2), c(0, 0, 2)), fill = skies)
+sq <- ob_rectangle(ob_point(6, 1), width = 1.5, height = 1.5, fill = nook)
+p2 <- reflect(p, fill = cherry)
+sq2 <- nudge(slant(sq, x_slant = 0.5, origin = sq@center), 3, fill = gold)
+ggdiagram(font_size = 14) +
+  ob_segment(ob_point(0, -0.5), ob_point(0, 2.5), color = "gray50") +
+  p + p2 + sq + sq2 +
+  ob_label(c("P", "P′", "S", "S′"),
+           center = ob_point(c(2, -2, 6, 9), c(2 / 3, 2 / 3, 1, 1)),
+           color = c("black", "white", "black", "white"), fill = NA)
+```
+
+## Connectors
+
+`connect()` now joins labels to each other and to shapes, at the edges of their boxes, so a flowchart can be made of labels alone ([issue #4](https://github.com/wjschne/ggdiagram/issues/4)). It also draws elbow connectors with horizontal and vertical legs (`route = "hv"`, `"vh"`, `"hvh"`, or `"vhv"`, or `connect_elbow()` for the usual choice), with optional rounded corners. And `ob_rectangle()`, `ob_ellipse()`, and `ob_circle()` take `fit`, which draws the shape around other objects.
+
+```{r}
+#| label: fig-connect
+#| fig-width: 8
+#| fig-height: 3
+box <- \(text, x, y) ob_label(text, center = ob_point(x, y), fill = skies,
+                              label.padding = ggplot2::margin(5, 5, 5, 5))
+start <- box("Start", 0, 0)
+check <- box("Check the model", 0, -1.5)
+revise <- box("Revise", 3.5, -1.5)
+report <- box("Report", 3.5, 0)
+ggdiagram(font_size = 14) +
+  start + check + revise + report +
+  connect(start, check) +
+  connect(check, revise) +
+  connect(revise, report, route = "vh", vertex_radius = 0.2) +
+  connect_elbow(start, report, color = "gray50", linetype = "dashed")
+```
+
+A shape made with `fit` can be labeled with `place()`, which now puts a label beside any shape:
+
+```{r}
+#| label: fig-fit
+#| fig-width: 6
+#| fig-height: 2.5
+x <- ob_circle(ob_point(c(0, 2.5, 5), 0), radius = 0.75,
+               fill = nook, label = subscript("X", 1:3))
+group <- ob_rectangle(fit = x, vertex_radius = 0.3, color = "gray50")
+ggdiagram(font_size = 14) +
+  group +
+  place(ob_label("Indicators", color = "gray30"), group,
+        where = "north", sep = 0.1) +
+  x
+```
+
+## What else is new
+
+- `ob_latex()` can annotate the terms of an equation, as the LaTeX package annotate-equations does: a term written as `\eqmark[color]{name}{term}` is colored, and the term's position can be used to point a label at it.
+- `ggdiagram()` widens a plot's limits so that labels' text fits inside the figure.
+- `place()` puts a label beside any shape (e.g., `place(ob_label("Stage 1"), box, where = "north")`), as TikZ's `label=` option does.
+- A style with an `id` for each of several styles is a set of named styles, from which `[` picks styles by name (e.g., `ob_circle(style = roles["input"])`).
+- Arrows too short for their arrowheads get smaller arrowheads instead of disappearing, and `set_default_arrowhead_length()` sets the default size for the session.
+- Constructors warn about argument names they do not know, instead of ignoring them.
+- Making, subsetting, and drawing objects is much faster, and plots in a knitr or Quarto cache are much smaller.
+
+## Upgrading from version 0.3
+
+Some changes can make existing diagrams look different or fail:
+
+- `mean_color()`, `mean()` of a color, and its `@mean` now all give the average in the OKLab color space. `@lighten(amount)` now takes the share of white, so a larger `amount` makes a color lighter.
+- Arithmetic between two angles keeps the unit of the first, as `c()` does.
+- The default arrowhead meets curved lines without a bend.
+- `place()` of a label sets its `hjust` and `vjust` so that the text lies on the far side of the object.
+- Arguments now win over `style` in every object.
+- `rescale()` with an `origin` other than (0, 0) keeps that origin fixed.
+- Arrowheads on paths, Bézier curves, and arcs default to `arrowhead_length = 7`, as on segments and connectors. `ob_covariance()` takes `arrowhead_length` instead of `length_head` and `length_fins`, and without a `color` it runs as a gradient from the color of one object to the other, as `connect()` does.
+- `ob_label()` reads a number in `polar_just` as degrees, and `midpoint()` of a Bézier curve reads `position` as a share of its length.
+- In `ob_array()`, `anchor` must be named in full, and in `ob_label()`, `plot_point`, `position`, and `spacing` come right after `angle`.
+
+The [NEWS](https://wjschne.github.io/ggdiagram/news/) page lists every change, including more than 60 bug fixes.
+
+## Learn more
+
+The [ggdiagram website](https://wjschne.github.io/ggdiagram/) has articles on each kind of shape, on styles and colors, on automation with arrays and data, and on path diagrams from lavaan models. If something doesn't work the way you expect, or a feature you need is missing, please [open an issue on GitHub](https://github.com/wjschne/ggdiagram/issues) or email me at [schneider\@temple.edu](mailto:schneider@temple.edu).
+
+

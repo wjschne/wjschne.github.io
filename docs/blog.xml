@@ -679,6 +679,1400 @@ Survey Models, and Labels Set Once. <em>Schneirographs</em>. <a href="https://wj
   <pubDate>Mon, 21 Dec 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
+  <title>ggdiagram 0.4.0: Path Diagrams from lavaan Models, Shading, and New Shapes</title>
+  <dc:creator>W. Joel Schneider</dc:creator>
+  <link>https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><a href="https://wjschne.github.io/ggdiagram/">ggdiagram</a> makes diagrams in ggplot2 from objects (points, circles, rectangles, arrows, labels) whose positions can be computed from one another, in the spirit of TikZ. Version 0.4.0 is the largest release since the <a href="../announcing-ggdiagram/">first announcement</a>. Its main new feature draws lavaan models as path diagrams, and it adds new shapes, shading, patterns, shadows, geometric transformations, and better connectors. Install it from CRAN:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ggdiagram"</span>)</span></code></pre></div></div>
+</div>
+<section id="path-diagrams-from-lavaan-models" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="path-diagrams-from-lavaan-models">Path diagrams from lavaan models</h2>
+<p><code>ob_path_diagram()</code> takes a fitted lavaan model (or model syntax, or a parameter table) and lays out its variables, paths, variances, and covariances, with the estimates as labels:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">model <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb2-2"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Visual  =~ x1 + x2 + x3</span></span>
+<span id="cb2-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Textual =~ x4 + x5 + x6</span></span>
+<span id="cb2-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Speed   =~ x7 + x8 + x9</span></span>
+<span id="cb2-5"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb2-6">fit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> lavaan<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cfa</span>(model, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> lavaan<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span>HolzingerSwineford1939)</span>
+<span id="cb2-7">dg <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_path_diagram</span>(fit)</span>
+<span id="cb2-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dg</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-cfa" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-cfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-cfa-1.png" id="fig-cfa" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-cfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Other packages draw path diagrams too. What sets this one apart is that the diagram is made of ordinary ggdiagram objects: <code>dg@latent</code> is a set of circles, <code>dg@observed</code> a set of rounded squares, and <code>dg@paths</code> a set of arrows. Each one can be read, changed, or used as a point of reference for anything else you want to add.</p>
+<section id="restyling-parts-of-the-diagram" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="restyling-parts-of-the-diagram">Restyling parts of the diagram</h3>
+<p><code>restyle()</code> changes chosen parts of a diagram and rebuilds whatever depends on them. Parts can be chosen by name (<code>"visual"</code>), by id (<code>"visual =~ x1"</code>), with keywords (<code>"latent"</code>, <code>"loadings"</code>, <code>"covariances"</code>, <code>"loading labels"</code>), with tidyselect helpers (<code>starts_with("x")</code>), or with selectors that know the structure of the model, such as <code>indicators_of("visual")</code> and <code>loadings_of("speed")</code>.</p>
+<p><code>restyle_each()</code> restyles once for each item in a list, with <code>.x</code> for the item and <code>.y</code> for its name. Here each factor, its loadings, and their labels take the factor’s color, the indicators take a light fill, and each covariance fades from one factor’s color to the other’s:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">factor_colors <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(</span>
+<span id="cb3-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Visual =</span> cherry, </span>
+<span id="cb3-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Textual =</span> gold, </span>
+<span id="cb3-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">Speed =</span> blue)</span>
+<span id="cb3-5"></span>
+<span id="cb3-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb3-7">  dg <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb3-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">restyle_each</span>(</span>
+<span id="cb3-9">    factor_colors,</span>
+<span id="cb3-10">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(</span>
+<span id="cb3-11">      .y,</span>
+<span id="cb3-12">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labels_of</span>(.y),</span>
+<span id="cb3-13">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">loadings_of</span>(.y),</span>
+<span id="cb3-14">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">variances_of</span>(.y),</span>
+<span id="cb3-15">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labels_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">variances_of</span>(.y)),</span>
+<span id="cb3-16">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labels_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">loadings_of</span>(.y)),</span>
+<span id="cb3-17">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">indicators_of</span>(.y),</span>
+<span id="cb3-18">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labels_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">indicators_of</span>(.y)),</span>
+<span id="cb3-19">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">variances_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">indicators_of</span>(.y)),</span>
+<span id="cb3-20">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labels_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">variances_of</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">indicators_of</span>(.y)))</span>
+<span id="cb3-21">    ),</span>
+<span id="cb3-22">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> .x</span>
+<span id="cb3-23">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb3-24">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">restyle_each</span>(</span>
+<span id="cb3-25">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"latent"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"observed"</span>), </span>
+<span id="cb3-26">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class_color</span>(.x<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>color)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lighten</span>(.<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span> </span>
+<span id="cb3-27">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">restyle</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"latent labels"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fontface =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb3-28">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">restyle_each</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"covariances"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">gradient =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(.from<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>color, .to<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>color))</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-restyle" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-restyle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-restyle-1.png" id="fig-restyle" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-restyle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="moving-variables" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="moving-variables">Moving variables</h3>
+<p>The automatic layout is a starting point. <code>place()</code> moves variables next to other variables (or any shape), and takes everything attached to them along: paths, variances, covariances, and error nodes. <code>arrange_indicators()</code> puts each factor’s indicators in a row or column on one side of it. Here a structural model gets its predictor’s indicators on the left and its outcome’s on the right:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">model_sem <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb4-2"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Visual  =~ x1 + x2 + x3</span></span>
+<span id="cb4-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Textual =~ x4 + x5 + x6</span></span>
+<span id="cb4-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Textual ~ Visual</span></span>
+<span id="cb4-5"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb4-6">fit_sem <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> lavaan<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sem</span>(model_sem, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> lavaan<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span>HolzingerSwineford1939)</span>
+<span id="cb4-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_path_diagram</span>(fit_sem) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb4-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange_indicators</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Visual"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Textual"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">where =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"left"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"right"</span>),</span>
+<span id="cb4-9">                     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">layer_sep =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb4-10">  (\(dg) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dg)()</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-arrange" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-arrange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-arrange-1.png" id="fig-arrange" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-arrange-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="labels-with-greek-letters-and-subscripts" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="labels-with-greek-letters-and-subscripts">Labels with Greek letters and subscripts</h3>
+<p>Variable names in syntax are written for code. The <code>labels</code> argument takes a function that turns them into labels for readers, and two new helpers do the usual work: <code>replace_greek_text()</code> turns names of Greek letters into the letters, and <code>replace_subscript_text()</code> turns text after an underscore into subscripts. Diagrams can also be drawn from syntax alone, here with standardized coefficients written into the model:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">model_greek <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb5-2"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">xi_1  =~ .8*x_1 + .7*x_2 + .6*x_3</span></span>
+<span id="cb5-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">eta_1 =~ .7*y_1 + .8*y_2 + .7*y_3</span></span>
+<span id="cb5-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">eta_1 ~ .5*xi_1</span></span>
+<span id="cb5-5"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb5-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_path_diagram</span>(</span>
+<span id="cb5-7">  model_greek,</span>
+<span id="cb5-8">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">labels =</span> \(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replace_subscript_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replace_greek_text</span>(x))</span>
+<span id="cb5-9">) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb5-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">arrange_indicators</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"xi_1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"eta_1"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">where =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"left"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"right"</span>),</span>
+<span id="cb5-11">                     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">layer_sep =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb5-12">  (\(dg) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dg)()</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-greek" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-greek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-greek-1.png" id="fig-greek" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-greek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The <a href="https://wjschne.github.io/ggdiagram/articles/lavaan-diagrams.html">lavaan diagrams article</a> shows much more: growth models with intercepts, aligned loading labels, omitting parts, error nodes in place of residual variances, and the current limits of the layout.</p>
+</section>
+</section>
+<section id="new-shapes" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="new-shapes">New shapes</h2>
+<p><code>ob_star()</code> draws stars with any number of points, <code>ob_brace()</code> draws curly braces between two points, and <code>ob_function()</code> draws the curve of a function as an object, with methods to find points on it, its tangents, and the area under it:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">stars <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_star</span>(</span>
+<span id="cb6-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">center =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.6</span>),</span>
+<span id="cb6-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>),</span>
+<span id="cb6-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">inner_radius =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.382</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>),</span>
+<span id="cb6-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> gold,</span>
+<span id="cb6-6">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span></span>
+<span id="cb6-7">)</span>
+<span id="cb6-8"></span>
+<span id="cb6-9">items <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(</span>
+<span id="cb6-10">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">center =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>),</span>
+<span id="cb6-11">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>,</span>
+<span id="cb6-12">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>,</span>
+<span id="cb6-13">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"X"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb6-14">)</span>
+<span id="cb6-15">brace <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_brace</span>(items[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>southeast, items[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>southwest,</span>
+<span id="cb6-16">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">offset =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Indicators"</span>)</span>
+<span id="cb6-17"></span>
+<span id="cb6-18">mu <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span></span>
+<span id="cb6-19">sigma <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span></span>
+<span id="cb6-20">nd <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_function</span>(</span>
+<span id="cb6-21">  \(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dnorm</span>(x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> mu, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> sigma),</span>
+<span id="cb6-22">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlim =</span> mu <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> sigma,</span>
+<span id="cb6-23">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x_scale =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.07</span>,</span>
+<span id="cb6-24">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>,</span>
+<span id="cb6-25">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">origin =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5.5</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>),</span>
+<span id="cb6-26">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> cherry,</span>
+<span id="cb6-27">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb6-28">)</span>
+<span id="cb6-29"></span>
+<span id="cb6-30"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-31">  stars <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-32">  items <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-33">  brace <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-34">  nd<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">area</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">from =</span> mu <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> sigma, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> cherry, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">alpha =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-35">  nd</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-shapes" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-shapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-shapes-1.png" id="fig-shapes" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-shapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>ob_array()</code> now makes grids, with each cell picked out by row and column:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1">g <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_array</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_circle</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">radius =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> skies), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">k =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sep =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>)</span>
+<span id="cb7-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb7-3">  g <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb7-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect</span>(g[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], g[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>], <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> cherry) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb7-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect</span>(g[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], g[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>], <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> gold)</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-grid" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="576">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-grid-1.png" id="fig-grid" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="shading-patterns-and-shadows" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="shading-patterns-and-shadows">Shading, patterns, and shadows</h2>
+<p>Circles, ellipses, rectangles, polygons, stars, and the other filled shapes take three new style properties: <code>shade</code> for linear, radial, and ball gradients, <code>pattern</code> for lines, crosshatching, and dots over the fill, and <code>shadow</code> for drop shadows.</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>,</span>
+<span id="cb8-3">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shade =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shade_linear</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>, cherry), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">angle =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">90</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_circle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>),</span>
+<span id="cb8-5">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shade =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shade_radial</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>, gold), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">center =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.35</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.65</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_circle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shade =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shade_ball</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2B748E"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> nook,</span>
+<span id="cb8-8">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pattern =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pattern_crosshatch</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">spacing =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> gold)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_ngon</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>,</span>
+<span id="cb8-10">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pattern =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pattern_dots</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> cherry)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb8-11">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.4</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>,</span>
+<span id="cb8-12">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">shadow =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shadow_drop</span>())</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-shade" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-shade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-shade-1.png" id="fig-shade" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-shade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="reflecting-stretching-and-slanting" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="reflecting-stretching-and-slanting">Reflecting, stretching, and slanting</h2>
+<p><code>reflect()</code> mirrors an object across a line or through a point (by default, across the y-axis), <code>stretch()</code> scales it by different amounts in x and y, <code>slant()</code> shears it, and <code>transform_shape()</code> applies any 2-by-2 matrix. Each returns an object of the same kind:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">p <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_polygon</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> skies)</span>
+<span id="cb9-2">sq <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> nook)</span>
+<span id="cb9-3">p2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reflect</span>(p, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> cherry)</span>
+<span id="cb9-4">sq2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nudge</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">slant</span>(sq, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x_slant =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">origin =</span> sq<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span>center), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> gold)</span>
+<span id="cb9-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb9-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_segment</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray50"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb9-7">  p <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> p2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> sq <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> sq2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb9-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_label</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P′"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"S"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"S′"</span>),</span>
+<span id="cb9-9">           <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">center =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)),</span>
+<span id="cb9-10">           <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>)</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-transform" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-transform-1.png" id="fig-transform" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="connectors" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="connectors">Connectors</h2>
+<p><code>connect()</code> now joins labels to each other and to shapes, at the edges of their boxes, so a flowchart can be made of labels alone (<a href="https://github.com/wjschne/ggdiagram/issues/4">issue #4</a>). It also draws elbow connectors with horizontal and vertical legs (<code>route = "hv"</code>, <code>"vh"</code>, <code>"hvh"</code>, or <code>"vhv"</code>, or <code>connect_elbow()</code> for the usual choice), with optional rounded corners. And <code>ob_rectangle()</code>, <code>ob_ellipse()</code>, and <code>ob_circle()</code> take <code>fit</code>, which draws the shape around other objects.</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">box <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> \(text, x, y) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_label</span>(text, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">center =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(x, y), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> skies,</span>
+<span id="cb10-2">                              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label.padding =</span> ggplot2<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">margin</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>))</span>
+<span id="cb10-3">start <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">box</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Start"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)</span>
+<span id="cb10-4">check <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">box</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Check the model"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)</span>
+<span id="cb10-5">revise <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">box</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Revise"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.5</span>, <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)</span>
+<span id="cb10-6">report <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">box</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Report"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>)</span>
+<span id="cb10-7"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-8">  start <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> check <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> revise <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> report <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-9">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect</span>(start, check) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect</span>(check, revise) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-11">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect</span>(revise, report, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">route =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"vh"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vertex_radius =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.2</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb10-12">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">connect_elbow</span>(start, report, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray50"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>)</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-connect" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="768">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-connect-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-connect-1.png" id="fig-connect" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-connect-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A shape made with <code>fit</code> can be labeled with <code>place()</code>, which now puts a label beside any shape:</p>
+<div class="cell page-columns page-full">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_circle</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_point</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">radius =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.75</span>,</span>
+<span id="cb11-2">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> nook, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subscript</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"X"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>))</span>
+<span id="cb11-3">group <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_rectangle</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fit =</span> x, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vertex_radius =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray50"</span>)</span>
+<span id="cb11-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggdiagram</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">font_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">14</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb11-5">  group <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb11-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">place</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ob_label</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Indicators"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gray30"</span>), group,</span>
+<span id="cb11-7">        <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">where =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"north"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sep =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb11-8">  x</span></code></pre></div></div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-fit" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="576">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/index_files/figure-html/fig-fit-1.png" id="fig-fit" class="img-fluid figure-img" width="576">
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig quarto-uncaptioned margin-caption" id="fig-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="what-else-is-new" class="level2">
+<h2 class="anchored" data-anchor-id="what-else-is-new">What else is new</h2>
+<ul>
+<li><code>ob_latex()</code> can annotate the terms of an equation, as the LaTeX package annotate-equations does: a term written as <code>\eqmark[color]{name}{term}</code> is colored, and the term’s position can be used to point a label at it.</li>
+<li><code>ggdiagram()</code> widens a plot’s limits so that labels’ text fits inside the figure.</li>
+<li><code>place()</code> puts a label beside any shape (e.g., <code>place(ob_label("Stage 1"), box, where = "north")</code>), as TikZ’s <code>label=</code> option does.</li>
+<li>A style with an <code>id</code> for each of several styles is a set of named styles, from which <code>[</code> picks styles by name (e.g., <code>ob_circle(style = roles["input"])</code>).</li>
+<li>Arrows too short for their arrowheads get smaller arrowheads instead of disappearing, and <code>set_default_arrowhead_length()</code> sets the default size for the session.</li>
+<li>Constructors warn about argument names they do not know, instead of ignoring them.</li>
+<li>Making, subsetting, and drawing objects is much faster, and plots in a knitr or Quarto cache are much smaller.</li>
+</ul>
+</section>
+<section id="upgrading-from-version-0.3" class="level2">
+<h2 class="anchored" data-anchor-id="upgrading-from-version-0.3">Upgrading from version 0.3</h2>
+<p>Some changes can make existing diagrams look different or fail:</p>
+<ul>
+<li><code>mean_color()</code>, <code>mean()</code> of a color, and its <code>@mean</code> now all give the average in the OKLab color space. <code>@lighten(amount)</code> now takes the share of white, so a larger <code>amount</code> makes a color lighter.</li>
+<li>Arithmetic between two angles keeps the unit of the first, as <code>c()</code> does.</li>
+<li>The default arrowhead meets curved lines without a bend.</li>
+<li><code>place()</code> of a label sets its <code>hjust</code> and <code>vjust</code> so that the text lies on the far side of the object.</li>
+<li>Arguments now win over <code>style</code> in every object.</li>
+<li><code>rescale()</code> with an <code>origin</code> other than (0, 0) keeps that origin fixed.</li>
+<li>Arrowheads on paths, Bézier curves, and arcs default to <code>arrowhead_length = 7</code>, as on segments and connectors. <code>ob_covariance()</code> takes <code>arrowhead_length</code> instead of <code>length_head</code> and <code>length_fins</code>, and without a <code>color</code> it runs as a gradient from the color of one object to the other, as <code>connect()</code> does.</li>
+<li><code>ob_label()</code> reads a number in <code>polar_just</code> as degrees, and <code>midpoint()</code> of a Bézier curve reads <code>position</code> as a share of its length.</li>
+<li>In <code>ob_array()</code>, <code>anchor</code> must be named in full, and in <code>ob_label()</code>, <code>plot_point</code>, <code>position</code>, and <code>spacing</code> come right after <code>angle</code>.</li>
+</ul>
+<p>The <a href="https://wjschne.github.io/ggdiagram/news/">NEWS</a> page lists every change, including more than 60 bug fixes.</p>
+</section>
+<section id="learn-more" class="level2">
+<h2 class="anchored" data-anchor-id="learn-more">Learn more</h2>
+<p>The <a href="https://wjschne.github.io/ggdiagram/">ggdiagram website</a> has articles on each kind of shape, on styles and colors, on automation with arrays and data, and on path diagrams from lavaan models. If something doesn’t work the way you expect, or a feature you need is missing, please <a href="https://github.com/wjschne/ggdiagram/issues">open an issue on GitHub</a> or email me at <a href="mailto:schneider@temple.edu">schneider@temple.edu</a>.</p>
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{schneider2026,
+  author = {Schneider, W. Joel},
+  title = {Ggdiagram 0.4.0: {Path} {Diagrams} from Lavaan {Models,}
+    {Shading,} and {New} {Shapes}},
+  date = {2026-12-21},
+  url = {https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/},
+  langid = {en}
+}
+</code></pre></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-schneider2026" class="csl-entry quarto-appendix-citeas">
+Schneider, W. J. (2026, December 21). ggdiagram 0.4.0: Path Diagrams
+from lavaan Models, Shading, and New Shapes. <em>Schneirographs</em>. <a href="https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/">https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/</a>
+</div></div></section></div> ]]></description>
+  <category>R</category>
+  <category>ggplot2</category>
+  <category>ggdiagram</category>
+  <guid>https://wjschne.github.io/posts/2026-12-21-ggdiagram-040/</guid>
+  <pubDate>Mon, 21 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
   <title>apa7 0.3.0: Publication-Ready Tables in APA Style</title>
   <dc:creator>W. Joel Schneider</dc:creator>
   <link>https://wjschne.github.io/posts/2026-12-01-apa7-030/</link>
@@ -11059,632 +12453,6 @@ in R with apa7. <em>Schneirographs</em>. <a href="https://wjschne.github.io/post
   <category>APA Style</category>
   <guid>https://wjschne.github.io/posts/apatables/apa709.html</guid>
   <pubDate>Fri, 19 Sep 2025 04:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Recreating APA Manual Table 7.8 in R with apa7</title>
-  <dc:creator>W. Joel Schneider</dc:creator>
-  <link>https://wjschne.github.io/posts/apatables/apa708.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<section id="making-tables-in-apa-style-part-8-of-24" class="level1 page-columns page-full">
-<h1>Making tables in APA style (Part 8 of 24)</h1>
-<p>In this 24-part series, each of the tables in Chapter 7 of the <em>Publication Manual of the American Psychological Association</em> (7th Edition) is recreated with <a href="https://wjschne.github.io/apa7/">apa7</a>, <a href="https://ardata-fr.github.io/flextable-book/">flextable</a>, <a href="https://easystats.github.io/easystats/">easystats</a>, and <a href="https://www.tidyverse.org/packages/">tidyverse</a> functions.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Highlights
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Pre-formatting columns and turning off auto-formatting</li>
-<li>Intentional use of inconsistent rounding within columns</li>
-</ul>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(apa7)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(flextable)</span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ftExtra)</span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-5"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(signs)</span>
-<span id="cb1-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set_flextable_defaults</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">theme_fun =</span> theme_apa, </span>
-<span id="cb1-7">                       <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">font.family =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Times New Roman"</span>)</span></code></pre></div></div>
-</div>
-<div id="fig-78" class="quarto-float quarto-figure quarto-figure-center FigureWithoutNote page-columns page-full" data-fignum="1" prefix="" data-custom-style="FigureWithoutNote">
-<figure class="quarto-float quarto-float-fig figure page-columns page-full">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig margin-caption" id="fig-78-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="FigureTitle" data-custom-style="FigureTitle">
-<p>Figure&nbsp;1</p>
-</div>
-<div class="Caption" data-custom-style="Caption">
-<p>Screenshot of the <em>APA Manual</em>’s Table 7.8</p>
-</div>
-</figcaption>
-<div aria-describedby="fig-78-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://wjschne.github.io/posts/apatables/table78.png" class="img-fluid figure-img" style="width:100.0%">
-</div>
-</figure>
-</div>
-<p>If it were simply a matter of copying the text into the table, this would be fairly simple. However, in a real analysis, the text does not come pre-formatted. Thus, I simulated the data first, and then proceeded as if I had to conduct the t-tests and report the results from scratch.</p>
-<p>For this one, the trick is to get the rounding right for the means and standard deviations. Each row is on a different scale, and needs different rounding rules. The easiest way I could do this was to first apply regular rounding with <code>round</code> and then round to a set number of significant digits with <code>formatC</code>.</p>
-<p>Normally, I would respect the direction of the effect, but Figure&nbsp;1 makes <em>t</em> and Cohen’s <em>d</em> positive for all three rows despite the change in direction for the middle row.</p>
-<div class="cell FigureWithNote page-columns page-full" data-apa-note="For each participant, the logistic function was fit to target fixations separately. The maximum asymptote is the asymptotic degree of looking at the end of the time course of fixations. The crossover point is the point in time the function crosses the midway point between peak and baseline. The slope represents the rate of change in the function measured at the crossover. Mean parameter values for each of the analyses are shown for the 9-year-olds (*n*&nbsp;=&nbsp;24) and 16-year-olds (*n*&nbsp;=&nbsp;18), as well as the results of t tests (assuming unequal variance) comparing the parameter estimates between the two ages." prefix="" data-tblnum="1" data-custom-style="FigureWithNote">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><span class="in" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">```{r}</span></span>
-<span id="cb2-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#| label: tbl-78</span></span>
-<span id="cb2-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#| tbl-cap: Results of Curve-Fitting Analysis Examining the </span></span>
-<span id="cb2-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|          Time Course of Fixations to the Target</span></span>
-<span id="cb2-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#| apa-note: "For each participant, the logistic function was </span></span>
-<span id="cb2-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           fit to target fixations separately. The maximum </span></span>
-<span id="cb2-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           asymptote is the asymptotic degree of looking at </span></span>
-<span id="cb2-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           the end of the time course of fixations. The </span></span>
-<span id="cb2-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           crossover point is the point in time the function </span></span>
-<span id="cb2-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           crosses the midway point between peak and baseline. </span></span>
-<span id="cb2-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           The slope represents the rate of change in the </span></span>
-<span id="cb2-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           function measured at the crossover. Mean parameter </span></span>
-<span id="cb2-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           values for each of the analyses are shown for the </span></span>
-<span id="cb2-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           9-year-olds (*n*&amp;nbsp;=&amp;nbsp;24) and 16-year-olds (*n*&amp;nbsp;=&amp;nbsp;18), </span></span>
-<span id="cb2-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           as well as the results of t tests (assuming unequal </span></span>
-<span id="cb2-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           variance) comparing the parameter estimates between </span></span>
-<span id="cb2-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#|           the two ages."</span></span>
-<span id="cb2-18"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10</span>)</span>
-<span id="cb2-19"></span>
-<span id="cb2-20"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Make data</span></span>
-<span id="cb2-21">d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> tibble<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tribble</span>(</span>
-<span id="cb2-22">                      <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Logistic Parameter</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span>, <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span>Age,    <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span>M,    <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span>SD,</span>
-<span id="cb2-23">          <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Maximum asymptote, proportion"</span>,   <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>L, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.843</span>,  <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.135</span>,</span>
-<span id="cb2-24">                       <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Crossover, in ms"</span>,   <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>L,   <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">759</span>,     <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">87</span>,</span>
-<span id="cb2-25">  <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Slope, as change in proportion per ms"</span>,   <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>L, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.001</span>,  .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0002</span>,</span>
-<span id="cb2-26">          <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Maximum asymptote, proportion"</span>,  <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">16</span>L, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.877</span>,  <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.082</span>,</span>
-<span id="cb2-27">                       <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Crossover, in ms"</span>,  <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">16</span>L,   <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">694</span>,     <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">42</span>,</span>
-<span id="cb2-28">  <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Slope, as change in proportion per ms"</span>,  <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">16</span>L, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.002</span>,  .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0002</span></span>
-<span id="cb2-29">  ) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-30">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ifelse</span>(Age <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>L, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">24</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">18</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-31">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pmap</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(M, SD, n), </span>
-<span id="cb2-32">                  \(M, SD, n) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rnorm</span>(n, M, SD))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-33">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(M,SD, n)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-34">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">unnest</span>(x) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-35">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">nest</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Logistic Parameter</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span>) </span>
-<span id="cb2-36"></span>
-<span id="cb2-37"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Analyze data</span></span>
-<span id="cb2-38">d_analysis <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> d <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-39">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">t_fit =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">map</span>(data, \(d) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">t.test</span>(</span>
-<span id="cb2-40">    x <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> Age, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d)),</span>
-<span id="cb2-41">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">cohen =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">map</span>(data, \(d) effectsize<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cohens_d</span>(</span>
-<span id="cb2-42">           x <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> Age, </span>
-<span id="cb2-43">           <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-44">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">unnest</span>(cohen)</span>
-<span id="cb2-45"></span>
-<span id="cb2-46"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Format data</span></span>
-<span id="cb2-47">d_formatted <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> d_analysis <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-48">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">starts_with</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"CI"</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-49">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">t(40)</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">map_dbl</span>(t_fit, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"statistic"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-50">           <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">abs</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-51">           <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">align_chr</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">accuracy =</span> .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">001</span>), </span>
-<span id="cb2-52">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">p =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">map_dbl</span>(t_fit, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"p.value"</span>),</span>
-<span id="cb2-53">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.before =</span> Cohens_d) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-54">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span>t_fit) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-55">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pmap</span>(</span>
-<span id="cb2-56">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">d =</span> data, </span>
-<span id="cb2-57">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">round_digits =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>),</span>
-<span id="cb2-58">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sig_digits =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)), </span>
-<span id="cb2-59">    \(d, round_digits, sig_digits) {</span>
-<span id="cb2-60">      d <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-61">        <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">M =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(x), </span>
-<span id="cb2-62">                  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">SD =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sd</span>(x),</span>
-<span id="cb2-63">                  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> Age) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-64">        <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">across</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(M, SD), \(x) {</span>
-<span id="cb2-65">          <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(x, round_digits) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-66">            <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">formatC</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">digits =</span> sig_digits) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-67">            <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">trimws</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-68">            <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">str_remove</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"^0"</span>)</span>
-<span id="cb2-69">          }))</span>
-<span id="cb2-70">  })) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-71">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">unnest</span>(data) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-72">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Age =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste0</span>(Age, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"-year-olds"</span>), </span>
-<span id="cb2-73">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Cohens_d =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">signs</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">abs</span>(Cohens_d), </span>
-<span id="cb2-74">                                 <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">accuracy =</span> .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">001</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-75">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pivot_wider_name_first</span>(</span>
-<span id="cb2-76">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">values_from =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(M, SD), </span>
-<span id="cb2-77">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">names_from =</span> Age) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-78">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Logistic Parameter</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span>, </span>
-<span id="cb2-79">         <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">contains</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"olds"</span>), </span>
-<span id="cb2-80">         <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">everything</span>()) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-81">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Logistic Parameter</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span> <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">hanging_indent</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span><span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">Logistic Parameter</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">`</span>)) </span>
-<span id="cb2-82"></span>
-<span id="cb2-83"></span>
-<span id="cb2-84"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Make table</span></span>
-<span id="cb2-85">d_formatted <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-86">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">apa_flextable</span>(</span>
-<span id="cb2-87">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">no_format_columns =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">contains</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"olds"</span>),</span>
-<span id="cb2-88">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">column_formats =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">column_formats</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">accuracy =</span> .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">001</span>))</span>
-<span id="cb2-89"><span class="in" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">```</span></span></code></pre></div></div>
-<div id="tbl-78" class="cell quarto-float quarto-figure quarto-figure-center page-columns page-full" prefix="" data-apa-note="For each participant, the logistic function was fit to target fixations separately. The maximum asymptote is the asymptotic degree of looking at the end of the time course of fixations. The crossover point is the point in time the function crosses the midway point between peak and baseline. The slope represents the rate of change in the function measured at the crossover. Mean parameter values for each of the analyses are shown for the 9-year-olds (*n*&nbsp;=&nbsp;24) and 16-year-olds (*n*&nbsp;=&nbsp;18), as well as the results of t tests (assuming unequal variance) comparing the parameter estimates between the two ages." data-tblnum="1">
-<figure class="quarto-float quarto-float-tbl figure page-columns page-full">
-<div aria-describedby="tbl-78-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<div class="tabwid tabwid_left"><style>.cl-d8bad469{}.cl-fd7caf76{font-family:'Times New Roman';font-size:12pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0e0898dd{font-family:'Times New Roman';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-f148d26d{font-family:'Times New Roman';font-size:12pt;font-weight:normal;font-style:italic;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-7a9068f9{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:8pt;padding-top:8pt;padding-left:3pt;padding-right:3pt;line-height: 1.15;background-color:transparent;}.cl-8dbfbcff{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:8pt;padding-top:8pt;padding-left:3pt;padding-right:3pt;line-height: 1.15;background-color:transparent;}.cl-6616e3a5{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:8pt;padding-top:8pt;padding-left:5.7pt;padding-right:3pt;line-height: 1.15;background-color:transparent;}.cl-d5f7b510{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:8pt;padding-top:8pt;padding-left:5.5pt;padding-right:3pt;line-height: 1.15;background-color:transparent;}.cl-fff3788e{width:2.511in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-fa53dc20{width:0.436in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0d12b9c2{width:0.526in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-90bac1ea{width:0.05in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4f2f2ea0{width:0.616in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-fb511e5b{width:0.541in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ceb868dc{width:0.857in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0.5pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7e898083{width:2.511in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1fada640{width:0.436in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-31c9987a{width:0.526in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e5703cdf{width:0.05in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c7b35472{width:0.616in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b6f217d9{width:0.541in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-6b8c549d{width:0.857in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(255, 255, 255, 0.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5e94c353{width:2.511in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e3d1b760{width:0.436in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-30bf4203{width:0.526in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0c6d869d{width:0.05in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e547258b{width:0.616in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-60c25da9{width:0.541in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-943114f7{width:0.857in;background-color:transparent;vertical-align: top;border-bottom: 0.5pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(255, 255, 255, 0.00);border-left: 0 solid rgba(255, 255, 255, 0.00);border-right: 0 solid rgba(255, 255, 255, 0.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th rowspan="2" class="cl-fff3788e"><p class="cl-7a9068f9"><span class="cl-fd7caf76">Logistic</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">Parameter</span></p></th><th colspan="2" class="cl-fa53dc20"><p class="cl-7a9068f9"><span class="cl-fd7caf76">9-year-olds</span></p></th><th rowspan="2" class="cl-90bac1ea"><p class="cl-7a9068f9"><span class="cl-0e0898dd"></span></p></th><th colspan="2" class="cl-fa53dc20"><p class="cl-7a9068f9"><span class="cl-fd7caf76">16-year-olds</span></p></th><th rowspan="2" class="cl-4f2f2ea0"><p class="cl-7a9068f9"><span class="cl-f148d26d">t</span><span class="cl-fd7caf76">(40)</span></p></th><th rowspan="2" class="cl-fb511e5b"><p class="cl-7a9068f9"><span class="cl-f148d26d">p</span></p></th><th rowspan="2" class="cl-ceb868dc"><p class="cl-7a9068f9"><span class="cl-fd7caf76">Cohen’s</span><span class="cl-fd7caf76"> </span><span class="cl-f148d26d">d</span></p></th></tr><tr style="overflow-wrap:break-word;"><th class="cl-fa53dc20"><p class="cl-7a9068f9"><span class="cl-f148d26d">M</span></p></th><th class="cl-0d12b9c2"><p class="cl-7a9068f9"><span class="cl-f148d26d">SD</span></p></th><th class="cl-fa53dc20"><p class="cl-7a9068f9"><span class="cl-f148d26d">M</span></p></th><th class="cl-0d12b9c2"><p class="cl-7a9068f9"><span class="cl-f148d26d">SD</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-7e898083"><p class="cl-8dbfbcff"><span class="cl-fd7caf76">Maximum</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">asymptote,</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">proportion</span></p></td><td class="cl-1fada640"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.805</span></p></td><td class="cl-31c9987a"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.127</span></p></td><td class="cl-e5703cdf"><p class="cl-7a9068f9"><span class="cl-0e0898dd"></span></p></td><td class="cl-1fada640"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.882</span></p></td><td class="cl-31c9987a"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.086</span></p></td><td class="cl-c7b35472"><p class="cl-6616e3a5"><span class="cl-fd7caf76"> 2.325</span></p></td><td class="cl-b6f217d9"><p class="cl-d5f7b510"><span class="cl-fd7caf76">  .025</span></p></td><td class="cl-6b8c549d"><p class="cl-7a9068f9"><span class="cl-fd7caf76">0.687</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-7e898083"><p class="cl-8dbfbcff"><span class="cl-fd7caf76">Crossover,</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">in</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">ms</span></p></td><td class="cl-1fada640"><p class="cl-7a9068f9"><span class="cl-fd7caf76">722</span></p></td><td class="cl-31c9987a"><p class="cl-7a9068f9"><span class="cl-fd7caf76">70</span></p></td><td class="cl-e5703cdf"><p class="cl-7a9068f9"><span class="cl-0e0898dd"></span></p></td><td class="cl-1fada640"><p class="cl-7a9068f9"><span class="cl-fd7caf76">691</span></p></td><td class="cl-31c9987a"><p class="cl-7a9068f9"><span class="cl-fd7caf76">39</span></p></td><td class="cl-c7b35472"><p class="cl-6616e3a5"><span class="cl-fd7caf76"> 1.802</span></p></td><td class="cl-b6f217d9"><p class="cl-d5f7b510"><span class="cl-fd7caf76">  .080</span></p></td><td class="cl-6b8c549d"><p class="cl-7a9068f9"><span class="cl-fd7caf76">0.521</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-5e94c353"><p class="cl-8dbfbcff"><span class="cl-fd7caf76">Slope,</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">as</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">change</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">in</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">proportion</span><br><span class="cl-fd7caf76">&nbsp;&nbsp;&nbsp;&nbsp;per</span><span class="cl-fd7caf76"> </span><span class="cl-fd7caf76">ms</span></p></td><td class="cl-e3d1b760"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.001</span></p></td><td class="cl-30bf4203"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.0002</span></p></td><td class="cl-0c6d869d"><p class="cl-7a9068f9"><span class="cl-0e0898dd"></span></p></td><td class="cl-e3d1b760"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.002</span></p></td><td class="cl-30bf4203"><p class="cl-7a9068f9"><span class="cl-fd7caf76">.0002</span></p></td><td class="cl-e547258b"><p class="cl-6616e3a5"><span class="cl-fd7caf76">18.671</span></p></td><td class="cl-60c25da9"><p class="cl-d5f7b510"><span class="cl-fd7caf76">&lt;.001</span></p></td><td class="cl-943114f7"><p class="cl-7a9068f9"><span class="cl-fd7caf76">5.748</span></p></td></tr></tbody></table></div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-tbl margin-caption" id="tbl-78-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="FigureTitle" data-custom-style="FigureTitle">
-<p>Table&nbsp;1</p>
-</div>
-<div class="Caption" data-custom-style="Caption">
-<p>Results of Curve-Fitting Analysis Examining the Time Course of Fixations to the Target</p>
-</div>
-</figcaption>
-</figure>
-</div>
-<div>
-<div class="FigureNote NoIndent" data-custom-style="FigureNote">
-<em>Note</em>. For each participant, the logistic function was fit to target fixations separately. The maximum asymptote is the asymptotic degree of looking at the end of the time course of fixations. The crossover point is the point in time the function crosses the midway point between peak and baseline. The slope represents the rate of change in the function measured at the crossover. Mean parameter values for each of the analyses are shown for the 9-year-olds (<em>n</em>&nbsp;=&nbsp;24) and 16-year-olds (<em>n</em>&nbsp;=&nbsp;18), as well as the results of t tests (assuming unequal variance) comparing the parameter estimates between the two ages.
-</div>
-</div>
-</div>
-
-
-
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{schneider2025,
-  author = {Schneider, W. Joel},
-  title = {Recreating {APA} {Manual} {Table} 7.8 in {R} with Apa7},
-  date = {2025-09-18},
-  url = {https://wjschne.github.io/posts/apatables/apa708.html},
-  langid = {en}
-}
-</code></pre></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-schneider2025" class="csl-entry quarto-appendix-citeas">
-Schneider, W. J. (2025, September 18). Recreating APA Manual Table 7.8
-in R with apa7. <em>Schneirographs</em>. <a href="https://wjschne.github.io/posts/apatables/apa708.html">https://wjschne.github.io/posts/apatables/apa708.html</a>
-</div></div></section></div> ]]></description>
-  <category>R</category>
-  <category>APA Style</category>
-  <guid>https://wjschne.github.io/posts/apatables/apa708.html</guid>
-  <pubDate>Thu, 18 Sep 2025 04:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
